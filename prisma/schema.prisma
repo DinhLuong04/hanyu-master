@@ -46,6 +46,11 @@ enum LessonStepType {
   QUIZ
 }
 
+enum ExamAttemptStatus {
+  IN_PROGRESS
+  COMPLETED
+}
+
 model User {
   id            String   @id @default(cuid())
   name          String?
@@ -64,6 +69,7 @@ model User {
   lessonProgress UserLessonProgress[]
   vocabularyProgress UserVocabularyProgress[]
   mistakes Mistake[]
+  examAttempts ExamAttempt[]
 }
 
 model Account {
@@ -139,6 +145,7 @@ model Curriculum {
 
   lessons Lesson[]
   vocabulary Vocabulary[]
+  exams Exam[]
 
   @@unique([code, version])
   @@index([status, hskScheme])
@@ -266,4 +273,61 @@ model Mistake {
 
   @@unique([userId, lessonStepId])
   @@index([userId, lastMadeAt])
+}
+
+model Exam {
+  id              String   @id @default(cuid())
+  curriculumId    String
+  slug            String   @unique
+  title           String
+  durationMinutes Int
+  published       Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  curriculum Curriculum @relation(fields: [curriculumId], references: [id], onDelete: Restrict)
+  questions ExamQuestion[]
+  attempts ExamAttempt[]
+}
+
+model ExamQuestion {
+  id            String   @id @default(cuid())
+  examId        String
+  position      Int
+  prompt        String
+  options       String[]
+  correctAnswer String
+  explanation   String
+
+  exam Exam @relation(fields: [examId], references: [id], onDelete: Cascade)
+  answers ExamAnswer[]
+  @@unique([examId, position])
+}
+
+model ExamAttempt {
+  id          String            @id @default(cuid())
+  userId      String
+  examId      String
+  status      ExamAttemptStatus @default(IN_PROGRESS)
+  startedAt   DateTime          @default(now())
+  deadlineAt  DateTime
+  completedAt DateTime?
+  score       Int?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exam Exam @relation(fields: [examId], references: [id], onDelete: Restrict)
+  answers ExamAnswer[]
+  @@index([userId, examId, status])
+}
+
+model ExamAnswer {
+  id         String @id @default(cuid())
+  attemptId  String
+  questionId String
+  value      String
+  updatedAt  DateTime @updatedAt
+
+  attempt ExamAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question ExamQuestion @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  @@unique([attemptId, questionId])
 }

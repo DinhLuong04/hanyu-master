@@ -4,7 +4,7 @@ import pg from "pg";
 import { expect, test } from "@playwright/test";
 
 test("learner onboarding and lesson progress persist across reloads", async ({ page, request, browser }) => {
-  test.setTimeout(60_000);
+  test.setTimeout(90_000);
   const email = `e2e-${randomUUID()}@example.test`;
   const otherEmail = `e2e-${randomUUID()}@example.test`;
   const password = randomBytes(18).toString("hex");
@@ -85,6 +85,21 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
     expect(storedCard.rowCount).toBe(1);
     const card: { id: string; revision: number } = storedCard.rows[0];
 
+    await page.goto("/app/exams");
+    await page.getByRole("button", { name: "Bắt đầu hoặc tiếp tục" }).click();
+    await expect(page).toHaveURL(/\/app\/exams\/.+/);
+    const examId = new URL(page.url()).pathname.split("/").at(-1)!;
+    expect(await page.content()).not.toContain("correctAnswer");
+    const starts = await Promise.all([page.request.post("/api/exams/kiem-tra-mau-hsk1/start"), page.request.post("/api/exams/kiem-tra-mau-hsk1/start")]);
+    expect((await Promise.all(starts.map((response) => response.json()))).map((body) => body.id)).toEqual([examId, examId]);
+    await page.getByRole("group", { name: "Câu 1" }).getByRole("radio", { name: "你好" }).check();
+    await expect(page.getByText("Đã lưu câu trả lời.")).toBeVisible();
+    await page.getByRole("group", { name: "Câu 2" }).getByRole("radio", { name: "Xin lỗi" }).check();
+    await expect(page.getByText("Đã lưu câu trả lời.")).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole("group", { name: "Câu 1" }).getByRole("radio", { name: "你好" })).toBeChecked();
+    await expect(page.getByRole("group", { name: "Câu 2" }).getByRole("radio", { name: "Xin lỗi" })).toBeChecked();
+
     const otherContext = await browser.newContext();
     try {
       const otherPage = await otherContext.newPage();
@@ -100,9 +115,25 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
       await expect(otherPage.getByRole("heading", { name: "Chưa có lỗi sai nào" })).toBeVisible();
       const foreignReview = await otherPage.request.post(`/api/flashcards/${card.id}/review`, { data: { rating: "GOOD", revision: card.revision } });
       expect(foreignReview.status()).toBe(409);
+      const foreignExam = await otherPage.request.post(`/api/exam-attempts/${examId}/submit`, { data: { automatic: false } });
+      expect(foreignExam.status()).toBe(404);
     } finally {
       await otherContext.close();
     }
+
+    await page.getByRole("button", { name: "Nộp bài" }).click();
+    await expect(page.getByRole("heading", { name: "33/100" })).toBeVisible();
+    await expect(page.getByText("Chưa trả lời")).toBeVisible();
+    const resubmit = await page.request.post(`/api/exam-attempts/${examId}/submit`, { data: { automatic: false } });
+    expect(resubmit.status()).toBe(200);
+    await page.goto("/app/exams");
+    await page.getByRole("button", { name: "Bắt đầu hoặc tiếp tục" }).click();
+    await expect(page).toHaveURL(/\/app\/exams\/.+/);
+    const expiredId = new URL(page.url()).pathname.split("/").at(-1)!;
+    expect(expiredId).not.toBe(examId);
+    await db.query('UPDATE "ExamAttempt" SET "deadlineAt" = now() - interval \'1 second\' WHERE id = $1 AND "userId" = (SELECT id FROM "User" WHERE email = $2)', [expiredId, email]);
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "0/100" })).toBeVisible();
 
     await page.goto("/app/flashcards");
     await expect(page.getByRole("heading", { name: "你好" })).toBeVisible();

@@ -345,6 +345,10 @@
 .mistake-card h3 { margin: 8px 0 16px; font-size: 1rem; }
 .mistake-card > p:not(.lesson-meta) { color: var(--muted-foreground); font-size: .85rem; line-height: 1.6; }
 .mistake-card strong { color: var(--foreground); }
+.exam-history { display: grid; gap: 8px; margin-top: 16px; }
+.exam-history a { color: #168342; font-size: .82rem; font-weight: 700; }
+.exam-results { margin: 20px 0; }
+.exam-note { color: var(--muted-foreground); line-height: 1.6; }
 .word-actions, .flashcard-ratings { display: flex; flex-wrap: wrap; gap: 8px; }
 .word-actions p { width: 100%; color: var(--muted-foreground); font-size: .8rem; }
 .flashcard h2 { margin: 30px 0; font-size: 3.5rem; }

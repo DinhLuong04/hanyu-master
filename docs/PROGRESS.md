@@ -16,7 +16,7 @@
 | 3 — Practice | In progress | Learners can add sample words to flashcard review, flip a card, and save a self-rating with a persistent SM-2 schedule and review history. Wrong lesson quiz answers are recorded in a private notebook and marked corrected after a successful retry. Other flashcard directions, dedicated mistake-review sessions, reading and writing remain open. |
 | 4 — Audio | In progress | Sample vocabulary steps can use a compatible browser's Mandarin speech synthesis at 0.75×, 1× or 1.25×, with a message when a suitable voice is unavailable. Listening exercises, speech recognition, recording, and pronunciation assessment remain open. |
 | 5 — AI tutor | Not started | — |
-| 6 — Assessment | Not started | — |
+| 6 — Assessment | In progress | A three-question practice exam supports timed attempts, per-answer persistence, resume, server scoring and results history. It is a sample rather than an official HSK exam. Full HSK exam structures, section analysis, analytics and gamification remain open. |
 | 7 — Administration | Not started | — |
 | 8 — Production readiness | Not started | — |
 
@@ -30,20 +30,21 @@
 - Email verification, password recovery, and production rate limiting are not implemented yet.
 - Local `.env` is ignored and contains randomly generated local credentials; never print, commit, or copy it.
 - `origin` points to `https://github.com/DinhLuong04/hanyu-master`; the repository was observed as public on 12 December 2026. `.env` and generated Prisma output are ignored. `main` was observed without branch protection.
-- GitHub MCP authenticated as the repository owner. PRs #1–#4 passed GitHub CI and were merged. Branch protection remains unconfigured.
+- GitHub MCP authenticated as the repository owner. PRs #1–#5 passed GitHub CI and were merged. Branch protection remains unconfigured.
+- Exam expiry is enforced on server writes; the browser requests automatic submission at the deadline. If the learner is offline, finalization occurs when the learner returns or another attempt operation is made; no background expiry worker exists yet.
 
 ## Latest verification evidence
 
 | Check | Result |
 |---|---|
 | `docker compose up -d --wait` | PASS — PostgreSQL 17.11 container became healthy. |
-| `npm run db:migrate -- --name mistake_notebook` | PASS — forward migration applied to local PostgreSQL. |
+| `npm run db:migrate -- --name sample_exam` | PASS — forward migration applied to local PostgreSQL. |
 | `npm run db:seed` | PASS twice — labeled sample curriculum loaded without overwriting existing records. |
 | `npm run build` | PASS — production build completed with roadmap and lesson routes. |
 | `npm run typecheck` | PASS — `tsc --noEmit`. |
 | `npm run lint` | PASS — ESLint. |
-| `npm run test` | PASS — 3 files, 10 tests, including Mandarin voice selection and SM-2 scheduling. |
-| `npm run test:e2e` | PASS — 2/2: public home and mobile registration, onboarding, lesson reload, server scoring, repeated mistakes and correction, duplicate-step rejection, separate learner progress, unavailable-voice message, vocabulary favorites and review scheduling. Test users were generated for the run and cleaned up by exact email. |
+| `npm run test` | PASS — 4 files, 12 tests, including Mandarin voice selection, SM-2 scheduling and sample exam scoring. |
+| `npm run test:e2e` | PASS — 2/2: public home and mobile registration, onboarding, lesson reload, server scoring, mistake tracking, vocabulary review, and a sample exam including saved answers, duplicate starts, cross-user rejection, scoring and simulated expiry. Test users were generated for the run and cleaned up by exact email. |
 | Audio playback | NOT VERIFIED audibly; actual voices and output depend on the browser and device. |
-| GitHub Actions workflow | PRs #1–#4 passed and were merged; CI for the mistake notebook is pending its pull request. |
+| GitHub Actions workflow | PRs #1–#5 passed and were merged; CI for the sample exam is pending its pull request. |
 | CI workflow YAML and token scope | PASS — parsed with the installed YAML parser; `verify` job exists and repository token is read-only. |
