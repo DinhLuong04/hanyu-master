@@ -1,11 +1,11 @@
-import { compare } from "bcryptjs";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { verifySensitivePassword } from "@/features/account/verify-password";
+import { throttleId } from "@/features/auth/throttle";
 
 const schema = z.object({ password: z.string().min(1).max(128), confirmation: z.literal("XÓA TÀI KHOẢN") });
-const windowMs = 15 * 60_000;
 
 export async function DELETE(request: Request) {
   const session = await auth();
@@ -16,18 +16,9 @@ export async function DELETE(request: Request) {
   if (!input.success) return NextResponse.json({ message: "Vui lòng nhập mật khẩu và cụm xác nhận." }, { status: 400 });
   const userId = session.user.id;
   const result = await prisma.$transaction(async (tx) => {
-    await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${userId} FOR UPDATE`;
-    const user = await tx.user.findUnique({ where: { id: userId }, select: { passwordHash: true } });
-    if (!user?.passwordHash) return "missing";
-    const now = new Date();
-    const guard = await tx.accountDeletionGuard.findUnique({ where: { userId } });
-    if (guard?.lockedUntil && guard.lockedUntil > now) return "locked";
-    if (!(await compare(input.data.password, user.passwordHash))) {
-      const failures = guard && now.getTime() - guard.lastAttemptAt.getTime() < windowMs ? guard.failures + 1 : 1;
-      const data = { failures, lastAttemptAt: now, lockedUntil: failures >= 5 ? new Date(now.getTime() + windowMs) : null };
-      await tx.accountDeletionGuard.upsert({ where: { userId }, create: { userId, ...data }, update: data });
-      return "invalid";
-    }
+    const verified = await verifySensitivePassword(tx, userId, input.data.password);
+    if (verified.status !== "ok") return verified.status;
+    if (verified.email) await tx.authThrottle.deleteMany({ where: { id: { in: [throttleId("login", verified.email), throttleId("register", verified.email)] } } });
     await tx.user.delete({ where: { id: userId } });
     return "deleted";
   });

@@ -33,7 +33,9 @@ Without both settings the AI interface reports that it is unavailable. Automated
 
 Speaking practice uses the browser's optional speech recognition after the learner clicks to start. Some browsers send audio to their recognition service; HanYu Master stores only the recognized text when the learner chooses to save it, never the audio recording. The result compares recognized characters and does not measure pronunciation or tones.
 
-In Cài đặt → Dữ liệu cá nhân, learners can export their own data as JSON or delete their account and associated learning data after confirming their password. Five incorrect deletion-password attempts lock that action for 15 minutes. Existing JWT sessions are checked against the user record and stop authorizing access after deletion.
+In Cài đặt → Dữ liệu cá nhân, learners can export their own data as JSON, change their password, or delete their account and associated learning data after confirming their password. Five incorrect password confirmations temporarily lock these sensitive actions for 15 minutes. Changing the password invalidates all existing sessions; deleting the account also invalidates its sessions.
+
+New passwords must have at least 12 characters and fit within 72 UTF-8 bytes, the bcrypt input limit. Existing accounts can still sign in with their previous password and are prompted to change it. For a legacy password longer than 72 bytes, bcrypt continues to ignore the excess bytes until it is changed, so changing it is recommended. Sign-in is limited to five failed attempts per email per 15 minutes and registration to three attempts per email per 15 minutes. Throttle identifiers are keyed hashes, and records unused for seven days are cleaned up gradually. These per-email limits can be abused to lock out a user and do not stop distributed attacks; production needs additional infrastructure-wide protections, a security review, email verification and password recovery.
 
 ## Checks
 
@@ -48,4 +50,4 @@ npm run build
 
 ## Repository workflow
 
-Read [Contributing](CONTRIBUTING.md) and [repository workflow](docs/engineering/repository-workflow.md) for branch, commit, review, CI, and deployment rules. Repository visibility has not yet been verified, and the hosting provider remains to be selected.
+Read [Contributing](CONTRIBUTING.md) and [repository workflow](docs/engineering/repository-workflow.md) for branch, commit, review, CI, and deployment rules. The repository was public when last checked; the hosting provider remains to be selected.

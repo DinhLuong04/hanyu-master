@@ -65,7 +65,7 @@ export function RegisterForm() {
           <Label htmlFor="password">Mật khẩu</Label>
           <Input id="password" name="password" type="password" autoComplete="new-password" required minLength={12} maxLength={128} />
         </div>
-        <p className="form-hint">Dùng ít nhất 12 ký tự. Mật khẩu được lưu dưới dạng mã băm.</p>
+        <p className="form-hint">Dùng ít nhất 12 ký tự, tối đa 72 byte UTF-8. Mật khẩu được lưu dưới dạng mã băm.</p>
         <p className="form-message" role="status" aria-live="polite">{message}</p>
         <Button type="submit" disabled={pending}>{pending ? "Đang tạo tài khoản…" : "Tạo tài khoản"}</Button>
       </form>

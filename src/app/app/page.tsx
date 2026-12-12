@@ -36,6 +36,7 @@ async function Dashboard() {
     prisma.user.findUnique({
       where: { id: userId },
       select: {
+        passwordReviewedAt: true,
         profile: {
           select: {
             currentLevel: true,
@@ -67,6 +68,8 @@ async function Dashboard() {
         {!completedOnboarding && <Button asChild className="dashboard-action"><Link href="/app/onboarding">Thiết lập mục tiêu học <ArrowRight aria-hidden="true" /></Link></Button>}
         {completedOnboarding && <Button asChild className="dashboard-action"><Link href={activeLesson ? `/app/lessons/${activeLesson.lesson.slug}` : "/app/roadmap"}>{activeLesson ? "Tiếp tục bài đang học" : "Xem lộ trình học"}<ArrowRight aria-hidden="true" /></Link></Button>}
       </section>
+
+      {user && !user.passwordReviewedAt && <section className="dashboard-empty"><h3>Hãy cập nhật mật khẩu</h3><p>Tài khoản của bạn được tạo trước khi bổ sung giới hạn an toàn cho mật khẩu. Bạn có thể tiếp tục đăng nhập và đổi mật khẩu trong cài đặt.</p><Link href="/app/settings" className="lesson-link">Đến cài đặt →</Link></section>}
 
       <div className="dashboard-grid">
         <Card className="dashboard-card"><CardContent>
