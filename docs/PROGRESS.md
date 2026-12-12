@@ -18,7 +18,7 @@
 | 5 — AI tutor | In progress | Optional server-side OpenAI Responses provider streams replies, persists user-scoped conversation history and usage, and limits requests and estimated daily token reservations. Without a key and model it is disabled. Exercise generation, structured output and live provider verification remain open. |
 | 6 — Assessment | In progress | A three-question practice exam supports timed attempts, per-answer persistence, resume, server scoring and results history. It is a sample rather than an official HSK exam. Full HSK exam structures, section analysis, analytics and gamification remain open. |
 | 7 — Administration | Not started | — |
-| 8 — Production readiness | Not started | — |
+| 8 — Production readiness | In progress | Learners can export their own data and delete an account after password and text confirmation; deletion invalidates existing JWT sessions. Security audit, login/registration rate limiting, performance, accessibility, responsive coverage and deployment readiness remain open. |
 
 ## Decisions and limits
 
@@ -30,7 +30,7 @@
 - Email verification, password recovery, and production rate limiting are not implemented yet.
 - Local `.env` is ignored and contains randomly generated local credentials; never print, commit, or copy it.
 - `origin` points to `https://github.com/DinhLuong04/hanyu-master`; the repository was observed as public on 12 December 2026. `.env` and generated Prisma output are ignored. `main` was observed without branch protection.
-- GitHub MCP authenticated as the repository owner. PRs #1–#8 passed GitHub CI and were merged. Branch protection remains unconfigured.
+- GitHub MCP authenticated as the repository owner. PRs #1–#9 passed GitHub CI and were merged. Branch protection remains unconfigured.
 - Exam expiry is enforced on server writes; the browser requests automatic submission at the deadline. If the learner is offline, finalization occurs when the learner returns or another attempt operation is made; no background expiry worker exists yet.
 
 ## Latest verification evidence
@@ -38,13 +38,13 @@
 | Check | Result |
 |---|---|
 | `docker compose up -d --wait` | PASS — PostgreSQL 17.11 container became healthy. |
-| `npm run db:migrate -- --name speaking_practice` | PASS — forward migration applied to local PostgreSQL. |
+| `npm run db:migrate -- --name account_deletion_guard` | PASS — forward migration applied to local PostgreSQL. |
 | `npm run db:seed` | PASS twice — labeled sample curriculum loaded without overwriting existing records. |
 | `npm run build` | PASS — production build completed with roadmap and lesson routes. |
 | `npm run typecheck` | PASS — `tsc --noEmit`. |
 | `npm run lint` | PASS — ESLint. |
 | `npm run test` | PASS — 9 files, 24 tests, including recognized-text comparison, SSE framing, provider failures and PostgreSQL-backed tutor ownership and request limits with a test-only provider. |
-| `npm run test:e2e` | PASS — 2/2: public home and mobile learner flow, including unconfigured AI, conversation isolation, unsupported speech recognition and simulated recognition with user-scoped saved text. Test users were generated for the run and cleaned up by exact email. |
+| `npm run test:e2e` | PASS — 2/2: public home and mobile learner flow, including account data export, five failed deletion confirmations, temporary lock, confirmed deletion and rejection of the previous session. Test users were generated for the run and cleaned up by exact email. |
 | Microphone and audio playback | NOT VERIFIED on real devices; browser support and voices vary. |
-| GitHub Actions workflow | PRs #1–#8 passed and were merged; CI for speaking practice is pending its pull request. |
+| GitHub Actions workflow | PRs #1–#9 passed and were merged; CI for account data controls is pending its pull request. |
 | CI workflow YAML and token scope | PASS — parsed with the installed YAML parser; `verify` job exists and repository token is read-only. |

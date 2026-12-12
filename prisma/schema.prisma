@@ -84,6 +84,7 @@ model User {
   aiConversations AIConversation[]
   aiRequests AIRequest[]
   speakingAttempts SpeakingAttempt[]
+  deletionGuard AccountDeletionGuard?
 }
 
 model Account {
@@ -400,4 +401,13 @@ model SpeakingAttempt {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   vocabulary Vocabulary @relation(fields: [vocabularyId], references: [id], onDelete: Cascade)
   @@index([userId, createdAt])
+}
+
+model AccountDeletionGuard {
+  userId        String   @id
+  failures      Int      @default(0)
+  lastAttemptAt DateTime @default(now())
+  lockedUntil   DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

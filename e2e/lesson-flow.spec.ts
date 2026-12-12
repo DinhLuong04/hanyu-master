@@ -164,6 +164,24 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
       expect(foreignReview.status()).toBe(409);
       const foreignExam = await otherPage.request.post(`/api/exam-attempts/${examId}/submit`, { data: { automatic: false } });
       expect(foreignExam.status()).toBe(404);
+      for (let i = 0; i < 5; i++) {
+        const wrongPassword = await otherPage.request.delete("/api/account", { data: { password: "wrong-password", confirmation: "XÓA TÀI KHOẢN" } });
+        expect(wrongPassword.status()).toBe(401);
+      }
+      const locked = await otherPage.request.delete("/api/account", { data: { password, confirmation: "XÓA TÀI KHOẢN" } });
+      expect(locked.status()).toBe(429);
+      await db.query('UPDATE "AccountDeletionGuard" SET "lockedUntil" = now() - interval \'1 second\' WHERE "userId" = (SELECT id FROM "User" WHERE email = $1)', [otherEmail]);
+      const oldCookies = await otherContext.cookies();
+      await otherPage.goto("/app/settings");
+      await otherPage.getByLabel("Mật khẩu hiện tại").fill(password);
+      await otherPage.getByLabel("Nhập XÓA TÀI KHOẢN để xác nhận").fill("XÓA TÀI KHOẢN");
+      await otherPage.getByRole("button", { name: "Xóa tài khoản và dữ liệu" }).click();
+      await expect(otherPage).toHaveURL("http://127.0.0.1:3000/");
+      const staleContext = await browser.newContext();
+      try {
+        await staleContext.addCookies(oldCookies);
+        expect((await staleContext.request.get("/api/account/export")).status()).toBe(401);
+      } finally { await staleContext.close(); }
     } finally {
       await otherContext.close();
     }
@@ -202,6 +220,21 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
     expect(readd.status()).toBe(200);
     const afterReadd = await db.query('SELECT "nextReviewAt" FROM "UserVocabularyProgress" WHERE id = $1', [card.id]);
     expect(new Date(afterReadd.rows[0].nextReviewAt).getTime()).toBe(new Date(history.rows[0].nextReviewAt).getTime());
+    await page.goto("/app/settings");
+    await expect(page.getByRole("link", { name: "Tải dữ liệu của tôi" })).toBeVisible();
+    const exported = await page.request.get("/api/account/export");
+    expect(exported.status()).toBe(200);
+    expect(exported.headers()["cache-control"]).toBe("no-store");
+    const accountData = await exported.json();
+    expect(accountData.user.email).toBe(email);
+    expect(accountData.lessons).toHaveLength(1);
+    expect(accountData.vocabulary).toHaveLength(1);
+    expect(accountData.exams).toHaveLength(2);
+    expect(accountData.speaking).toHaveLength(1);
+    const serialized = JSON.stringify(accountData);
+    expect(serialized).not.toContain("passwordHash");
+    expect(serialized).not.toContain("access_token");
+    expect(serialized).not.toContain("refresh_token");
   } finally {
     await db.query('DELETE FROM "User" WHERE email = ANY($1::text[])', [[email, otherEmail]]);
     await db.end();
