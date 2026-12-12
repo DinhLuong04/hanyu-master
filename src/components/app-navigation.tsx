@@ -18,8 +18,6 @@ import { signOut } from "@/auth";
 
 const futureItems = [
   { label: "Bài học", icon: BookOpen },
-  { label: "Từ vựng", icon: Layers },
-  { label: "Flashcard", icon: NotebookPen },
   { label: "Luyện nghe", icon: Headphones },
   { label: "Luyện nói", icon: Mic },
   { label: "Gia sư AI", icon: Sparkles },
@@ -52,6 +50,8 @@ export function AppNavigation({ name, email }: { name: string; email: string }) 
           <p className="nav-label">KHÔNG GIAN HỌC</p>
           <Link href="/app"><Home size={18} aria-hidden="true" />Tổng quan</Link>
           <Link href="/app/roadmap"><Route size={18} aria-hidden="true" />Lộ trình học</Link>
+          <Link href="/app/vocabulary"><Layers size={18} aria-hidden="true" />Từ vựng</Link>
+          <Link href="/app/flashcards"><NotebookPen size={18} aria-hidden="true" />Flashcard</Link>
           {futureItems.map(({ label, icon: Icon }) => (
             <div className="nav-disabled" aria-disabled="true" key={label}>
               <Icon size={18} aria-hidden="true" /><span>{label}</span><small>Sắp tới</small>
@@ -76,8 +76,8 @@ export function AppNavigation({ name, email }: { name: string; email: string }) 
       <nav className="app-mobile-nav" aria-label="Điều hướng chính">
         <Link href="/app"><Home size={19} aria-hidden="true" />Tổng quan</Link>
         <Link href="/app/roadmap"><Route size={19} aria-hidden="true" />Lộ trình</Link>
-        <span aria-disabled="true"><Layers size={19} aria-hidden="true" />Từ vựng</span>
-        <span aria-disabled="true"><NotebookPen size={19} aria-hidden="true" />Ôn tập</span>
+        <Link href="/app/vocabulary"><Layers size={19} aria-hidden="true" />Từ vựng</Link>
+        <Link href="/app/flashcards"><NotebookPen size={19} aria-hidden="true" />Ôn tập</Link>
       </nav>
     </>
   );
