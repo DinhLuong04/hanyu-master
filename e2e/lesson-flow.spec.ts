@@ -40,7 +40,7 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
 
     await page.getByRole("link", { name: /Lộ trình/ }).first().click();
     await expect(page).toHaveURL(/\/app\/roadmap$/);
-    await page.getByRole("link", { name: "Bắt đầu" }).click();
+    await page.locator("article").filter({ has: page.getByRole("heading", { name: "Lời chào đầu tiên" }) }).getByRole("link", { name: "Bắt đầu" }).click();
     await expect(page).toHaveURL(/\/app\/lessons\/chao-hoi-co-ban$/);
     await expect(page.getByText("Bước 1 / 4")).toBeVisible();
     const premature = await page.request.post("/api/lessons/chao-hoi-co-ban/progress", { data: { step: 3, answer: "你好" } });
@@ -73,6 +73,16 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
     await page.goto("/app/mistakes");
     await expect(page.getByText("CẦN ÔN · 2 LẦN TRẢ LỜI SAI")).toBeVisible();
     await expect(page.getByText(/Câu trả lời gần nhất/)).toContainText("谢谢");
+    await page.getByRole("link", { name: /Ôn các câu cần sửa/ }).click();
+    await expect(page).toHaveURL(/\/app\/mistakes\/review$/);
+    await page.getByRole("radio", { name: "谢谢" }).check();
+    await page.getByRole("button", { name: "Kiểm tra" }).click();
+    await expect(page.getByText("Chưa đúng. Hãy thử lại nhé.")).toBeVisible();
+    await page.getByRole("radio", { name: "你好" }).check();
+    await page.getByRole("button", { name: "Kiểm tra" }).click();
+    await expect(page.getByText(/Chính xác! Đã đánh dấu câu này đã sửa\./)).toBeVisible();
+    await page.getByRole("button", { name: "Câu tiếp theo" }).click();
+    await expect(page.getByRole("heading", { name: "Đã ôn xong các câu trong lượt này!" })).toBeVisible();
     await page.goto("/app/lessons/chao-hoi-co-ban");
     await page.reload();
     await expect(page.getByText("Bước 4 / 4")).toBeVisible();
@@ -82,7 +92,7 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
     await page.reload();
     await expect(page.getByRole("heading", { name: "Bạn đã hoàn thành!" })).toBeVisible();
     await page.goto("/app/mistakes");
-    await expect(page.getByText("ĐÃ SỬA · 2 LẦN TRẢ LỜI SAI")).toBeVisible();
+    await expect(page.getByText("ĐÃ SỬA · 3 LẦN TRẢ LỜI SAI")).toBeVisible();
     await page.goto("/app/roadmap");
     await expect(page.getByText("Đã hoàn thành")).toBeVisible();
     await page.goto("/app");
@@ -205,7 +215,7 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
       await otherPage.getByLabel("Mật khẩu hiện tại", { exact: true }).fill(changedPassword);
       await otherPage.getByLabel("Nhập XÓA TÀI KHOẢN để xác nhận").fill("XÓA TÀI KHOẢN");
       await otherPage.getByRole("button", { name: "Xóa tài khoản và dữ liệu" }).click();
-      await expect(otherPage).toHaveURL("http://127.0.0.1:3000/");
+      await expect(otherPage).toHaveURL(/\/$/);
       const staleContext = await browser.newContext();
       try {
         await staleContext.addCookies(oldCookies);

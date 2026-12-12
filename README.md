@@ -27,6 +27,8 @@ The sample vocabulary review uses SM-2 with self-ratings: Học lại = 1, Khó 
 
 The learning dashboard links to sample HSK 1 grammar, a short reading exercise and listening practice. Grammar explains three structures and checks exercises; listening uses the device's Chinese speech synthesis and lets learners enter characters or reveal an answer after a wrong attempt. Grammar and listening results are not saved. Reading includes optional Pinyin and translation, word lookup and review-list actions; answers and completion are saved to the learner's account. These are small original samples, not a complete HSK curriculum. Audio depends on a Chinese voice installed on the device.
 
+The sample curriculum includes 34 vocabulary entries and seven beginner HSK 1 lessons. Run `npm run db:seed` after updating to add new sample entries without overwriting existing content. Learners can also review unresolved lesson quiz mistakes and practice ordering or translating short sentences. Writing exercises match prepared sample answers, do not assess handwriting or accept every possible translation, and do not save exercise results. Listening includes three short sample sentences.
+
 The sample exam is an original practice exercise, not an official HSK exam. It scores the percentage of correct answers, saves selections as they are made, and enforces the deadline on the server. An expired attempt is finalized while its page is open or when the learner returns; no background expiry worker is configured.
 
 The AI tutor is optional. To enable it, set `OPENAI_API_KEY` and `OPENAI_MODEL` in your local `.env` and restart the app. The chosen model must support the Responses API and be available to your OpenAI account; use incurs provider charges. The app sends the learner's message, recent conversation, level, goal and up to 20 words in their review list to OpenAI. Initial limits are two requests per minute and ten per UTC day per user, twenty requests per UTC day for the installation, a 512-token output limit per request, and conservative daily token reservation budgets. Provider-reported token usage is stored when available. These local safeguards are not a substitute for provider-side spending limits or a production security review.
@@ -49,6 +51,8 @@ npx playwright install chromium
 npm run test:e2e
 npm run build
 ```
+
+Browser tests start their own server on port 3100 with AI disabled and use an isolated Next.js build directory; an existing development server can continue running on port 3000.
 
 ## Repository workflow
 

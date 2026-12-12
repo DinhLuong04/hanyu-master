@@ -102,7 +102,7 @@ async function Dashboard() {
       <section className="dashboard-empty" aria-labelledby="activity-title">
         <h3 id="activity-title">Tiếp tục luyện tập</h3>
         <p>Chọn một hoạt động để tiếp tục hành trình học tiếng Trung.</p>
-        <p><Link href="/app/grammar" className="lesson-link">Ngữ pháp →</Link> · <Link href="/app/reading" className="lesson-link">Luyện đọc →</Link> · <Link href="/app/listening" className="lesson-link">Luyện nghe →</Link> · <Link href="/app/mistakes" className="lesson-link">Sổ tay lỗi sai →</Link> · <Link href="/app/exams" className="lesson-link">Bài kiểm tra mẫu →</Link> · <Link href="/app/ai" className="lesson-link">Gia sư AI →</Link> · <Link href="/app/speaking" className="lesson-link">Luyện nói →</Link> · <Link href="/app/settings" className="lesson-link">Dữ liệu cá nhân →</Link></p>
+        <p><Link href="/app/grammar" className="lesson-link">Ngữ pháp →</Link> · <Link href="/app/reading" className="lesson-link">Luyện đọc →</Link> · <Link href="/app/listening" className="lesson-link">Luyện nghe →</Link> · <Link href="/app/writing" className="lesson-link">Luyện viết câu →</Link> · <Link href="/app/mistakes" className="lesson-link">Sổ tay lỗi sai →</Link> · <Link href="/app/exams" className="lesson-link">Bài kiểm tra mẫu →</Link> · <Link href="/app/ai" className="lesson-link">Gia sư AI →</Link> · <Link href="/app/speaking" className="lesson-link">Luyện nói →</Link> · <Link href="/app/settings" className="lesson-link">Dữ liệu cá nhân →</Link></p>
       </section>
     </>
   );
