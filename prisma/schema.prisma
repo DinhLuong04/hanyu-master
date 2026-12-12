@@ -63,6 +63,7 @@ model User {
   preference UserPreference?
   lessonProgress UserLessonProgress[]
   vocabularyProgress UserVocabularyProgress[]
+  mistakes Mistake[]
 }
 
 model Account {
@@ -177,6 +178,7 @@ model LessonStep {
   explanation   String?
 
   lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  mistakes Mistake[]
 
   @@unique([lessonId, position])
 }
@@ -248,4 +250,20 @@ model FlashcardReview {
   progress UserVocabularyProgress @relation(fields: [progressId], references: [id], onDelete: Cascade)
 
   @@index([progressId, reviewedAt])
+}
+
+model Mistake {
+  id           String    @id @default(cuid())
+  userId       String
+  lessonStepId String
+  userAnswer   String
+  count        Int       @default(1)
+  lastMadeAt   DateTime  @default(now())
+  resolvedAt   DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonStep LessonStep @relation(fields: [lessonStepId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonStepId])
+  @@index([userId, lastMadeAt])
 }
