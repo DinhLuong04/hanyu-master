@@ -7,6 +7,7 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
   test.setTimeout(90_000);
   const email = `e2e-${randomUUID()}@example.test`;
   const otherEmail = `e2e-${randomUUID()}@example.test`;
+  const conversationId = `c${randomUUID().replaceAll("-", "")}`;
   const password = randomBytes(18).toString("hex");
   const db = new pg.Client({ connectionString: process.env.DATABASE_URL });
   await db.connect();
@@ -93,6 +94,12 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
     await page.goto("/app");
     await expect(page.getByText("1 từ", { exact: true })).toBeVisible();
     await expect(page.getByText("1 thẻ", { exact: true })).toBeVisible();
+    await page.goto("/app/ai");
+    await expect(page.getByText("Gia sư AI chưa được cấu hình. Vui lòng liên hệ người quản trị.")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Gửi", exact: true })).toBeDisabled();
+    const unavailable = await page.request.post("/api/ai-tutor", { data: { message: "Xin chào" } });
+    expect(unavailable.status()).toBe(503);
+    await db.query('INSERT INTO "AIConversation" (id, "userId", title, "createdAt", "updatedAt") SELECT $1, id, $2, now(), now() FROM "User" WHERE email = $3', [conversationId, "Riêng tư kiểm thử", email]);
 
     await page.goto("/app/exams");
     await page.getByRole("button", { name: "Bắt đầu hoặc tiếp tục" }).click();
@@ -124,6 +131,8 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
       await expect(otherPage.getByText("Bước 1 / 4")).toBeVisible();
       await otherPage.goto("/app/mistakes");
       await expect(otherPage.getByRole("heading", { name: "Chưa có lỗi sai nào" })).toBeVisible();
+      await otherPage.goto(`/app/ai?c=${conversationId}`);
+      await expect(otherPage.getByRole("heading", { name: "Trang này chưa có trong lộ trình." })).toBeVisible();
       const foreignReview = await otherPage.request.post(`/api/flashcards/${card.id}/review`, { data: { rating: "GOOD", revision: card.revision } });
       expect(foreignReview.status()).toBe(409);
       const foreignExam = await otherPage.request.post(`/api/exam-attempts/${examId}/submit`, { data: { automatic: false } });

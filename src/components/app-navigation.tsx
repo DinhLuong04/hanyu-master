@@ -20,7 +20,6 @@ const futureItems = [
   { label: "Bài học", icon: BookOpen },
   { label: "Luyện nghe", icon: Headphones },
   { label: "Luyện nói", icon: Mic },
-  { label: "Gia sư AI", icon: Sparkles },
   { label: "Thống kê", icon: ChartNoAxesColumnIncreasing },
 ];
 
@@ -54,6 +53,7 @@ export function AppNavigation({ name, email }: { name: string; email: string }) 
           <Link href="/app/flashcards"><NotebookPen size={18} aria-hidden="true" />Flashcard</Link>
           <Link href="/app/mistakes"><BookOpen size={18} aria-hidden="true" />Sổ tay lỗi sai</Link>
           <Link href="/app/exams"><BookOpen size={18} aria-hidden="true" />Kiểm tra mẫu</Link>
+          <Link href="/app/ai"><Sparkles size={18} aria-hidden="true" />Gia sư AI</Link>
           {futureItems.map(({ label, icon: Icon }) => (
             <div className="nav-disabled" aria-disabled="true" key={label}>
               <Icon size={18} aria-hidden="true" /><span>{label}</span><small>Sắp tới</small>
