@@ -69,6 +69,8 @@ model User {
   emailVerified DateTime?
   image         String?
   passwordHash  String?
+  passwordReviewedAt DateTime?
+  sessionVersion Int @default(0)
   role          UserRole @default(LEARNER)
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
@@ -410,4 +412,14 @@ model AccountDeletionGuard {
   lockedUntil   DateTime?
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AuthThrottle {
+  id              String   @id
+  attempts        Int      @default(0)
+  windowStartedAt DateTime @default(now())
+  blockedUntil    DateTime?
+  updatedAt       DateTime @updatedAt
+
+  @@index([updatedAt])
 }

@@ -2,11 +2,13 @@ import { hash } from "bcryptjs";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { isSafeNewPassword } from "@/features/auth/password";
+import { reserveRegistration } from "@/features/auth/throttle";
 
 const registrationSchema = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.string().trim().email().max(254),
-  password: z.string().min(12).max(128),
+  password: z.string().refine(isSafeNewPassword),
 });
 
 export async function POST(request: Request) {
@@ -28,12 +30,15 @@ export async function POST(request: Request) {
     );
   }
 
+  if (!(await reserveRegistration(parsed.data.email))) return NextResponse.json({ message: "Thử quá nhiều lần. Vui lòng đợi rồi thử lại." }, { status: 429 });
+
   try {
     await prisma.user.create({
       data: {
         name: parsed.data.name,
         email: parsed.data.email.toLowerCase(),
         passwordHash: await hash(parsed.data.password, 12),
+        passwordReviewedAt: new Date(),
         profile: { create: {} },
         preference: { create: {} },
       },

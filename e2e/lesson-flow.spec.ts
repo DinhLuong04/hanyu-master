@@ -1,5 +1,6 @@
 import "dotenv/config";
-import { randomBytes, randomUUID } from "node:crypto";
+import { createHmac, randomBytes, randomUUID } from "node:crypto";
+import { hash } from "bcryptjs";
 import pg from "pg";
 import { expect, test } from "@playwright/test";
 
@@ -9,11 +10,18 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
   const otherEmail = `e2e-${randomUUID()}@example.test`;
   const conversationId = `c${randomUUID().replaceAll("-", "")}`;
   const password = randomBytes(18).toString("hex");
+  const changedPassword = randomBytes(18).toString("hex");
+  const legacyPassword = randomBytes(40).toString("hex");
   const db = new pg.Client({ connectionString: process.env.DATABASE_URL });
   await db.connect();
   try {
     const anonymous = await request.post("/api/lessons/chao-hoi-co-ban/progress", { data: { step: 0 } });
     expect(anonymous.status()).toBe(401);
+
+    const oversizedPassword = await request.post("/api/auth/register", {
+      data: { name: "Test learner", email, password: "\u6c49".repeat(25) },
+    });
+    expect(oversizedPassword.status()).toBe(400);
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/register");
@@ -164,16 +172,37 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
       expect(foreignReview.status()).toBe(409);
       const foreignExam = await otherPage.request.post(`/api/exam-attempts/${examId}/submit`, { data: { automatic: false } });
       expect(foreignExam.status()).toBe(404);
+
+      await db.query('UPDATE "User" SET "passwordReviewedAt" = NULL, "passwordHash" = $1 WHERE email = $2', [await hash(legacyPassword, 12), otherEmail]);
+      await otherPage.goto("/app");
+      await expect(otherPage.getByRole("heading", { name: "Hãy cập nhật mật khẩu" })).toBeVisible();
+      const beforeChange = await otherContext.cookies();
+      await otherPage.goto("/app/settings");
+      await otherPage.getByLabel("Mật khẩu hiện tại để đổi").fill(legacyPassword);
+      await otherPage.getByLabel("Mật khẩu mới").fill(changedPassword);
+      await otherPage.getByRole("button", { name: "Đổi mật khẩu", exact: true }).click();
+      await expect(otherPage).toHaveURL(/\/login$/);
+      const oldSession = await browser.newContext();
+      try {
+        await oldSession.addCookies(beforeChange);
+        expect((await oldSession.request.get("/api/account/export")).status()).toBe(401);
+      } finally { await oldSession.close(); }
+      await otherPage.getByLabel("Email").fill(otherEmail);
+      await otherPage.getByLabel("Mật khẩu", { exact: true }).fill(changedPassword);
+      await otherPage.getByRole("button", { name: "Đăng nhập", exact: true }).click();
+      await expect(otherPage).toHaveURL(/\/app$/);
+      await expect(otherPage.getByRole("heading", { name: "Hãy cập nhật mật khẩu" })).toHaveCount(0);
+
       for (let i = 0; i < 5; i++) {
         const wrongPassword = await otherPage.request.delete("/api/account", { data: { password: "wrong-password", confirmation: "XÓA TÀI KHOẢN" } });
         expect(wrongPassword.status()).toBe(401);
       }
-      const locked = await otherPage.request.delete("/api/account", { data: { password, confirmation: "XÓA TÀI KHOẢN" } });
+      const locked = await otherPage.request.delete("/api/account", { data: { password: changedPassword, confirmation: "XÓA TÀI KHOẢN" } });
       expect(locked.status()).toBe(429);
       await db.query('UPDATE "AccountDeletionGuard" SET "lockedUntil" = now() - interval \'1 second\' WHERE "userId" = (SELECT id FROM "User" WHERE email = $1)', [otherEmail]);
       const oldCookies = await otherContext.cookies();
       await otherPage.goto("/app/settings");
-      await otherPage.getByLabel("Mật khẩu hiện tại").fill(password);
+      await otherPage.getByLabel("Mật khẩu hiện tại", { exact: true }).fill(changedPassword);
       await otherPage.getByLabel("Nhập XÓA TÀI KHOẢN để xác nhận").fill("XÓA TÀI KHOẢN");
       await otherPage.getByRole("button", { name: "Xóa tài khoản và dữ liệu" }).click();
       await expect(otherPage).toHaveURL("http://127.0.0.1:3000/");
@@ -237,6 +266,8 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
     expect(serialized).not.toContain("refresh_token");
   } finally {
     await db.query('DELETE FROM "User" WHERE email = ANY($1::text[])', [[email, otherEmail]]);
+    const throttleIds = [email, otherEmail].flatMap((address) => ["login", "register"].map((purpose) => createHmac("sha256", process.env.AUTH_SECRET!).update(`${purpose}:${address.toLowerCase()}`).digest("hex")));
+    await db.query('DELETE FROM "AuthThrottle" WHERE id = ANY($1::text[])', [throttleIds]);
     await db.end();
   }
 });

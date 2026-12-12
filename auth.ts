@@ -1,9 +1,9 @@
 import { PrismaAdapter } from "@auth/prisma-adapter";
-import { compare } from "bcryptjs";
 import Credentials from "next-auth/providers/credentials";
 import NextAuth from "next-auth";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { authenticateCredentials } from "@/features/auth/throttle";
 
 const credentialsSchema = z.object({
   email: z.string().email().max(254),
@@ -24,28 +24,22 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const parsed = credentialsSchema.safeParse(rawCredentials);
         if (!parsed.success) return null;
 
-        const email = parsed.data.email.trim().toLowerCase();
-        const user = await prisma.user.findUnique({ where: { email } });
-        if (!user?.passwordHash) return null;
-
-        const passwordMatches = await compare(
-          parsed.data.password,
-          user.passwordHash,
-        );
-        if (!passwordMatches) return null;
-
-        return {
-          id: user.id,
-          email: user.email,
-          name: user.name,
-        };
+        return authenticateCredentials(parsed.data.email, parsed.data.password);
       },
     }),
   ],
   callbacks: {
     async jwt({ token, user }) {
       if (user?.id) token.sub = user.id;
-      if (!token.sub || !(await prisma.user.findUnique({ where: { id: token.sub }, select: { id: true } }))) return null;
+      if (!token.sub) return null;
+      const current = await prisma.user.findUnique({ where: { id: token.sub }, select: { sessionVersion: true } });
+      if (!current) return null;
+      if (user?.id) {
+        const validatedVersion = user.sessionVersion ?? current.sessionVersion;
+        if (validatedVersion !== current.sessionVersion) return null;
+        token.sessionVersion = validatedVersion;
+      }
+      else if ((typeof token.sessionVersion === "number" ? token.sessionVersion : 0) !== current.sessionVersion) return null;
       return token;
     },
     async session({ session, token }) {

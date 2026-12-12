@@ -18,7 +18,7 @@
 | 5 — AI tutor | In progress | Optional server-side OpenAI Responses provider streams replies, persists user-scoped conversation history and usage, and limits requests and estimated daily token reservations. Without a key and model it is disabled. Exercise generation, structured output and live provider verification remain open. |
 | 6 — Assessment | In progress | A three-question practice exam supports timed attempts, per-answer persistence, resume, server scoring and results history. It is a sample rather than an official HSK exam. Full HSK exam structures, section analysis, analytics and gamification remain open. |
 | 7 — Administration | Not started | — |
-| 8 — Production readiness | In progress | Learners can export their own data and delete an account after password and text confirmation; deletion invalidates existing JWT sessions. Security audit, login/registration rate limiting, performance, accessibility, responsive coverage and deployment readiness remain open. |
+| 8 — Production readiness | In progress | Learners can export their own data, change passwords and delete accounts. Password changes and deletion invalidate existing sessions. Per-email sign-in and registration limits are implemented; broader abuse prevention, security audit, performance, accessibility, responsive coverage and deployment readiness remain open. |
 
 ## Decisions and limits
 
@@ -27,10 +27,11 @@
 - HSK levels and thresholds follow the traditional 1–4 system named in the prompt.
 - External AI credentials, email delivery, production hosting, and paid services are not configured. The AI tutor requires a model and API key; no real provider request has been made.
 - Curriculum is sample content only; no complete HSK dataset or license is included.
-- Email verification, password recovery, and production rate limiting are not implemented yet.
+- Email verification, password recovery, and infrastructure-wide production rate limiting are not implemented. Per-email throttling alone does not prevent distributed abuse and can be used to lock out a known account.
+- Existing accounts retain legacy password compatibility and see a prompt to change it. Bcrypt ignores bytes beyond the first 72 for legacy passwords until they are changed; new passwords are limited to 72 UTF-8 bytes. The change-password flow invalidates previous sessions.
 - Local `.env` is ignored and contains randomly generated local credentials; never print, commit, or copy it.
 - `origin` points to `https://github.com/DinhLuong04/hanyu-master`; the repository was observed as public on 12 December 2026. `.env` and generated Prisma output are ignored. `main` was observed without branch protection.
-- GitHub MCP authenticated as the repository owner. PRs #1–#9 passed GitHub CI and were merged. Branch protection remains unconfigured.
+- GitHub MCP authenticated as the repository owner. PRs #1–#10 passed GitHub CI and were merged. Branch protection remains unconfigured.
 - Exam expiry is enforced on server writes; the browser requests automatic submission at the deadline. If the learner is offline, finalization occurs when the learner returns or another attempt operation is made; no background expiry worker exists yet.
 
 ## Latest verification evidence
@@ -38,13 +39,13 @@
 | Check | Result |
 |---|---|
 | `docker compose up -d --wait` | PASS — PostgreSQL 17.11 container became healthy. |
-| `npm run db:migrate -- --name account_deletion_guard` | PASS — forward migration applied to local PostgreSQL. |
+| `npm run db:migrate -- --name auth_throttle` and `--name password_review` | PASS — forward migrations applied to local PostgreSQL. |
 | `npm run db:seed` | PASS twice — labeled sample curriculum loaded without overwriting existing records. |
 | `npm run build` | PASS — production build completed with roadmap and lesson routes. |
 | `npm run typecheck` | PASS — `tsc --noEmit`. |
 | `npm run lint` | PASS — ESLint. |
-| `npm run test` | PASS — 9 files, 24 tests, including recognized-text comparison, SSE framing, provider failures and PostgreSQL-backed tutor ownership and request limits with a test-only provider. |
-| `npm run test:e2e` | PASS — 2/2: public home and mobile learner flow, including account data export, five failed deletion confirmations, temporary lock, confirmed deletion and rejection of the previous session. Test users were generated for the run and cleaned up by exact email. |
+| `npm run test` | PASS — 11 files, 29 tests, including PostgreSQL-backed rate limits and legacy long-password sign-in; AI tests use a test-only provider. |
+| `npm run test:e2e` | PASS — 2/2: public home and mobile learner flow, including rejection of an oversized new password, change of a legacy long password, invalidation of the old session, and account deletion. Synthetic test accounts were cleaned up. |
 | Microphone and audio playback | NOT VERIFIED on real devices; browser support and voices vary. |
-| GitHub Actions workflow | PRs #1–#9 passed and were merged; CI for account data controls is pending its pull request. |
+| GitHub Actions workflow | PRs #1–#10 passed and were merged; CI for authentication hardening is pending its pull request. |
 | CI workflow YAML and token scope | PASS — parsed with the installed YAML parser; `verify` job exists and repository token is read-only. |
