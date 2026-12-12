@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  LEARNER
+  ADMIN
+}
+
+enum HskLevel {
+  BEGINNER
+  HSK1
+  HSK2
+  HSK3
+  HSK4
+}
+
+enum LearningGoal {
+  DAILY_CONVERSATION
+  HSK_EXAM
+  WORK
+  TRAVEL
+  STUDY_IN_CHINA
+}
+
+enum ThemePreference {
+  LIGHT
+  DARK
+  SYSTEM
+}
+
+enum CurriculumStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model User {
+  id            String   @id @default(cuid())
+  name          String?
+  email         String?  @unique
+  emailVerified DateTime?
+  image         String?
+  passwordHash  String?
+  role          UserRole @default(LEARNER)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  accounts   Account[]
+  sessions   Session[]
+  profile    UserProfile?
+  preference UserPreference?
+}
+
+model Account {
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([sessionToken])
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+model UserProfile {
+  id                    String       @id @default(cuid())
+  userId                String       @unique
+  currentLevel          HskLevel     @default(BEGINNER)
+  goal                   LearningGoal?
+  dailyStudyMinutes     Int?
+  onboardingCompletedAt DateTime?
+  createdAt             DateTime     @default(now())
+  updatedAt             DateTime     @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model UserPreference {
+  id                String          @id @default(cuid())
+  userId            String          @unique
+  theme             ThemePreference @default(SYSTEM)
+  chineseSpeechRate Decimal         @default(1.0) @db.Decimal(2, 1)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Curriculum {
+  id        String           @id @default(cuid())
+  code      String
+  version   String
+  hskScheme String
+  status    CurriculumStatus @default(DRAFT)
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  @@unique([code, version])
+  @@index([status, hskScheme])
+}

@@ -1,0 +1,81 @@
+import Link from "next/link";
+import { ArrowRight, BookOpen, CalendarDays, Target } from "lucide-react";
+import { auth } from "@/auth";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { prisma } from "@/lib/prisma";
+
+const goalNames = {
+  DAILY_CONVERSATION: "Giao tiếp hằng ngày",
+  HSK_EXAM: "Thi chứng chỉ HSK",
+  WORK: "Công việc",
+  TRAVEL: "Du lịch",
+  STUDY_IN_CHINA: "Học tập tại Trung Quốc",
+} as const;
+
+const levelNames = {
+  BEGINNER: "Mới bắt đầu",
+  HSK1: "HSK 1",
+  HSK2: "HSK 2",
+  HSK3: "HSK 3",
+  HSK4: "HSK 4",
+} as const;
+
+export default async function LearningHomePage() {
+  const session = await auth();
+  if (!session?.user?.id) return null;
+
+  const user = await prisma.user.findUnique({
+    where: { id: session.user.id },
+    select: {
+      profile: {
+        select: {
+          currentLevel: true,
+          goal: true,
+          dailyStudyMinutes: true,
+          onboardingCompletedAt: true,
+        },
+      },
+    },
+  });
+  const profile = user?.profile;
+  const completedOnboarding = Boolean(profile?.onboardingCompletedAt);
+  const firstName = session.user.name?.trim().split(/\s+/).at(-1) ?? "bạn";
+
+  return (
+    <>
+      <div className="app-topbar">
+        <div><p className="app-breadcrumb">Không gian học / Tổng quan</p><h1>Tổng quan hôm nay</h1></div>
+      </div>
+      <section className="dashboard-welcome" aria-labelledby="welcome-title">
+        <p className="eyebrow">你的学习空间 · KHÔNG GIAN HỌC CỦA BẠN</p>
+        <h2 id="welcome-title">Xin chào, {firstName}.</h2>
+        <p>{completedOnboarding ? "Mục tiêu của bạn đã sẵn sàng. Từng buổi học tiếp theo sẽ được lưu vào tiến độ cá nhân." : "Hành trình của bạn bắt đầu từ đây. Chọn mục tiêu và nhịp học để tạo lộ trình phù hợp."}</p>
+        {!completedOnboarding && <Button asChild className="dashboard-action"><Link href="/app/onboarding">Thiết lập mục tiêu học <ArrowRight aria-hidden="true" /></Link></Button>}
+      </section>
+
+      <div className="dashboard-grid">
+        <Card className="dashboard-card"><CardContent>
+          <span className="dashboard-card-label"><Target size={17} aria-hidden="true" /> Trình độ hiện tại</span>
+          <strong>{profile ? levelNames[profile.currentLevel] : "Chưa thiết lập"}</strong>
+          <p>{profile?.goal ? goalNames[profile.goal] : "Chọn cấp độ phù hợp với bạn"}</p>
+        </CardContent></Card>
+        <Card className="dashboard-card"><CardContent>
+          <span className="dashboard-card-label"><CalendarDays size={17} aria-hidden="true" /> Mục tiêu mỗi ngày</span>
+          <strong>{profile?.dailyStudyMinutes ? `${profile.dailyStudyMinutes} phút` : "Chưa thiết lập"}</strong>
+          <p>{profile?.dailyStudyMinutes ? "Thời lượng bạn đã chọn" : "Chọn nhịp học phù hợp"}</p>
+        </CardContent></Card>
+        <Card className="dashboard-card"><CardContent>
+          <span className="dashboard-card-label"><BookOpen size={17} aria-hidden="true" /> Bài học</span>
+          <strong>Chưa có bài học</strong>
+          <p>Giáo trình mẫu sẽ được thêm ở giai đoạn tiếp theo.</p>
+        </CardContent></Card>
+      </div>
+
+      <section className="dashboard-empty" aria-labelledby="activity-title">
+        <h3 id="activity-title">Tiến độ học sẽ xuất hiện tại đây</h3>
+        <p>Thời gian, từ vựng và bài học chỉ được hiển thị sau khi có hoạt động học thực tế được lưu.</p>
+      </section>
+    </>
+  );
+}

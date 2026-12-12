@@ -1,0 +1,84 @@
+import Link from "next/link";
+import {
+  BookOpen,
+  ChartNoAxesColumnIncreasing,
+  Headphones,
+  Home,
+  Layers,
+  LogOut,
+  Mic,
+  NotebookPen,
+  Route,
+  Settings,
+  Sparkles,
+} from "lucide-react";
+import { BrandMark } from "@/components/brand-mark";
+import { Button } from "@/components/ui/button";
+import { signOut } from "@/auth";
+
+const futureItems = [
+  { label: "Lộ trình học", icon: Route },
+  { label: "Bài học", icon: BookOpen },
+  { label: "Từ vựng", icon: Layers },
+  { label: "Flashcard", icon: NotebookPen },
+  { label: "Luyện nghe", icon: Headphones },
+  { label: "Luyện nói", icon: Mic },
+  { label: "Gia sư AI", icon: Sparkles },
+  { label: "Thống kê", icon: ChartNoAxesColumnIncreasing },
+];
+
+async function logOut() {
+  "use server";
+  await signOut({ redirectTo: "/" });
+}
+
+function SignOutControl() {
+  return (
+    <form action={logOut}>
+      <Button variant="ghost" className="sign-out-button" type="submit">
+        <LogOut aria-hidden="true" /> Đăng xuất
+      </Button>
+    </form>
+  );
+}
+
+export function AppNavigation({ name, email }: { name: string; email: string }) {
+  const initial = (name || email).trim().charAt(0).toLocaleUpperCase("vi-VN");
+
+  return (
+    <>
+      <aside className="app-sidebar">
+        <Link href="/" className="brand-lockup"><BrandMark /><span>HanYu <strong>Master</strong></span></Link>
+        <nav className="app-nav" aria-label="Điều hướng học tập">
+          <p className="nav-label">KHÔNG GIAN HỌC</p>
+          <Link href="/app" aria-current="page"><Home size={18} aria-hidden="true" />Tổng quan</Link>
+          {futureItems.map(({ label, icon: Icon }) => (
+            <div className="nav-disabled" aria-disabled="true" key={label}>
+              <Icon size={18} aria-hidden="true" /><span>{label}</span><small>Sắp tới</small>
+            </div>
+          ))}
+          <div className="nav-disabled" aria-disabled="true"><Settings size={18} aria-hidden="true" /><span>Cài đặt</span><small>Sắp tới</small></div>
+        </nav>
+        <div className="sidebar-bottom">
+          <div className="sidebar-user">
+            <span className="user-avatar" aria-hidden="true">{initial}</span>
+            <span><strong>{name || email}</strong><small>{email}</small></span>
+          </div>
+          <SignOutControl />
+        </div>
+      </aside>
+
+      <header className="app-mobile-header">
+        <Link href="/app" className="brand-lockup"><BrandMark /><span>HanYu <strong>Master</strong></span></Link>
+        <SignOutControl />
+      </header>
+
+      <nav className="app-mobile-nav" aria-label="Điều hướng chính">
+        <Link href="/app" aria-current="page"><Home size={19} aria-hidden="true" />Tổng quan</Link>
+        <span aria-disabled="true"><Route size={19} aria-hidden="true" />Lộ trình</span>
+        <span aria-disabled="true"><Layers size={19} aria-hidden="true" />Từ vựng</span>
+        <span aria-disabled="true"><NotebookPen size={19} aria-hidden="true" />Ôn tập</span>
+      </nav>
+    </>
+  );
+}
