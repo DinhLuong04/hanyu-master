@@ -4,9 +4,9 @@
 |---|---|---|
 | 0 — Planning | Requirements, architecture, data outline, phased roadmap | Complete |
 | 1 — Foundation | Next.js app, PostgreSQL/Prisma, Auth.js foundation, design system, responsive application shell, local setup | In progress |
-| 2 — Core learning | Onboarding, data-backed dashboard, HSK roadmap, vocabulary/grammar, resumable lesson engine | Not started |
+| 2 — Core learning | Onboarding, data-backed dashboard, HSK roadmap, vocabulary/grammar, resumable lesson engine | In progress |
 | 3 — Practice | Flashcards and spaced repetition, exercises, mistakes, reading, writing | Not started |
-| 4 — Audio | Listening, speech synthesis/recognition, speaking practice and capability handling | Not started |
+| 4 — Audio | Listening, speech synthesis/recognition, speaking practice and capability handling | In progress |
 | 5 — AI tutor | Provider interface, streaming, learner context, usage and rate limits | Not started |
 | 6 — Assessment | HSK practice exams, scoring, analytics and gamification | Not started |
 | 7 — Administration | Role-protected content editing and import/export | Not started |

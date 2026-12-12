@@ -329,6 +329,10 @@
 .lesson-content, .lesson-translation { color: var(--muted-foreground); line-height: 1.75; }
 .lesson-hanzi { margin: 18px 0 4px; font-size: 3.25rem; font-weight: 650; }
 .lesson-pinyin { margin: 0; color: #168342; font-size: 1.05rem; }
+.speak-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 18px 0; }
+.speak-controls label { display: flex; align-items: center; gap: 7px; color: var(--muted-foreground); font-size: .8rem; }
+.speak-controls select { padding: 7px; color: var(--foreground); border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
+.speak-controls p { flex-basis: 100%; margin: 0; color: var(--muted-foreground); font-size: .8rem; line-height: 1.5; }
 .lesson-options { display: grid; gap: 10px; margin: 22px 0; padding: 0; border: 0; }
 .lesson-options legend { margin-bottom: 10px; font-size: .85rem; font-weight: 700; }
 .lesson-options label { display: flex; align-items: center; gap: 12px; padding: 13px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; }

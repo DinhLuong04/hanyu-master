@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SpeakChinese } from "@/features/audio/speak-chinese";
 
 type Step = { position: number; type: "INTRODUCTION" | "VOCABULARY" | "QUIZ"; title: string; content: string; pinyin: string | null; translation: string | null; options: string[] };
 
@@ -43,6 +44,7 @@ export function LessonPlayer({ slug, title, steps, currentStep, completed }: { s
       <p className={step.type === "VOCABULARY" ? "lesson-hanzi" : "lesson-content"}>{step.content}</p>
       {step.pinyin && <p className="lesson-pinyin">{step.pinyin}</p>}
       {step.translation && <p className="lesson-translation">{step.translation}</p>}
+      {step.type === "VOCABULARY" && <SpeakChinese key={step.position} text={step.content} />}
       {step.type === "QUIZ" && <fieldset className="lesson-options"><legend>Chọn một đáp án</legend>{step.options.map((option) => <label key={option}><input type="radio" name="answer" value={option} checked={answer === option} onChange={() => setAnswer(option)} required /><span>{option}</span></label>)}</fieldset>}
       <p role="status" aria-live="polite" className="form-message">{message}</p>
       <Button type="submit" disabled={pending}>{pending ? "Đang lưu…" : step.type === "QUIZ" ? "Kiểm tra" : "Tiếp tục"}<ArrowRight size={17} aria-hidden="true" /></Button>
