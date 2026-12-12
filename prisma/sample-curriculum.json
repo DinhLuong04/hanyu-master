@@ -3,9 +3,244 @@
   "version": "1.0",
   "hskScheme": "traditional-1-4",
   "vocabulary": [
-    { "simplified": "你好", "traditional": "你好", "pinyin": "nǐ hǎo", "meaningVi": "Xin chào", "level": "HSK1" },
-    { "simplified": "谢谢", "traditional": "謝謝", "pinyin": "xièxie", "meaningVi": "Cảm ơn", "level": "HSK1" },
-    { "simplified": "再见", "traditional": "再見", "pinyin": "zàijiàn", "meaningVi": "Tạm biệt", "level": "HSK1" }
+    {
+      "simplified": "你好",
+      "traditional": "你好",
+      "pinyin": "nǐ hǎo",
+      "meaningVi": "Xin chào",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "谢谢",
+      "traditional": "謝謝",
+      "pinyin": "xièxie",
+      "meaningVi": "Cảm ơn",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "再见",
+      "traditional": "再見",
+      "pinyin": "zàijiàn",
+      "meaningVi": "Tạm biệt",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "我",
+      "traditional": "我",
+      "pinyin": "wǒ",
+      "meaningVi": "Tôi",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "你",
+      "traditional": "你",
+      "pinyin": "nǐ",
+      "meaningVi": "Bạn",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "叫",
+      "traditional": "叫",
+      "pinyin": "jiào",
+      "meaningVi": "Tên là; gọi",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "名字",
+      "traditional": "名字",
+      "pinyin": "míngzi",
+      "meaningVi": "Tên",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "什么",
+      "traditional": "什麼",
+      "pinyin": "shénme",
+      "meaningVi": "Gì; cái gì",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "是",
+      "traditional": "是",
+      "pinyin": "shì",
+      "meaningVi": "Là",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "学生",
+      "traditional": "學生",
+      "pinyin": "xuésheng",
+      "meaningVi": "Học sinh; sinh viên",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "老师",
+      "traditional": "老師",
+      "pinyin": "lǎoshī",
+      "meaningVi": "Giáo viên",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "一",
+      "traditional": "一",
+      "pinyin": "yī",
+      "meaningVi": "Một",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "二",
+      "traditional": "二",
+      "pinyin": "èr",
+      "meaningVi": "Hai",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "三",
+      "traditional": "三",
+      "pinyin": "sān",
+      "meaningVi": "Ba",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "四",
+      "traditional": "四",
+      "pinyin": "sì",
+      "meaningVi": "Bốn",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "五",
+      "traditional": "五",
+      "pinyin": "wǔ",
+      "meaningVi": "Năm",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "六",
+      "traditional": "六",
+      "pinyin": "liù",
+      "meaningVi": "Sáu",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "七",
+      "traditional": "七",
+      "pinyin": "qī",
+      "meaningVi": "Bảy",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "八",
+      "traditional": "八",
+      "pinyin": "bā",
+      "meaningVi": "Tám",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "九",
+      "traditional": "九",
+      "pinyin": "jiǔ",
+      "meaningVi": "Chín",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "十",
+      "traditional": "十",
+      "pinyin": "shí",
+      "meaningVi": "Mười",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "爸爸",
+      "traditional": "爸爸",
+      "pinyin": "bàba",
+      "meaningVi": "Bố",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "妈妈",
+      "traditional": "媽媽",
+      "pinyin": "māma",
+      "meaningVi": "Mẹ",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "家",
+      "traditional": "家",
+      "pinyin": "jiā",
+      "meaningVi": "Nhà; gia đình",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "人",
+      "traditional": "人",
+      "pinyin": "rén",
+      "meaningVi": "Người",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "水",
+      "traditional": "水",
+      "pinyin": "shuǐ",
+      "meaningVi": "Nước",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "茶",
+      "traditional": "茶",
+      "pinyin": "chá",
+      "meaningVi": "Trà",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "米饭",
+      "traditional": "米飯",
+      "pinyin": "mǐfàn",
+      "meaningVi": "Cơm",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "吃",
+      "traditional": "吃",
+      "pinyin": "chī",
+      "meaningVi": "Ăn",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "喝",
+      "traditional": "喝",
+      "pinyin": "hē",
+      "meaningVi": "Uống",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "多少钱",
+      "traditional": "多少錢",
+      "pinyin": "duōshao qián",
+      "meaningVi": "Bao nhiêu tiền",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "买",
+      "traditional": "買",
+      "pinyin": "mǎi",
+      "meaningVi": "Mua",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "对不起",
+      "traditional": "對不起",
+      "pinyin": "duìbuqǐ",
+      "meaningVi": "Xin lỗi",
+      "level": "HSK1"
+    },
+    {
+      "simplified": "没关系",
+      "traditional": "沒關係",
+      "pinyin": "méi guānxi",
+      "meaningVi": "Không sao",
+      "level": "HSK1"
+    }
   ],
   "exams": [
     {
@@ -13,9 +248,36 @@
       "title": "Kiểm tra mẫu: Chào hỏi",
       "durationMinutes": 10,
       "questions": [
-        { "prompt": "Cụm từ nào có nghĩa là “Xin chào”?", "options": ["你好", "谢谢", "再见"], "correctAnswer": "你好", "explanation": "你好 (nǐ hǎo) nghĩa là xin chào." },
-        { "prompt": "谢谢 có nghĩa là gì?", "options": ["Xin lỗi", "Cảm ơn", "Tạm biệt"], "correctAnswer": "Cảm ơn", "explanation": "谢谢 (xièxie) nghĩa là cảm ơn." },
-        { "prompt": "Bạn dùng từ nào để nói tạm biệt?", "options": ["再见", "你好", "谢谢"], "correctAnswer": "再见", "explanation": "再见 (zàijiàn) nghĩa là tạm biệt." }
+        {
+          "prompt": "Cụm từ nào có nghĩa là “Xin chào”?",
+          "options": [
+            "你好",
+            "谢谢",
+            "再见"
+          ],
+          "correctAnswer": "你好",
+          "explanation": "你好 (nǐ hǎo) nghĩa là xin chào."
+        },
+        {
+          "prompt": "谢谢 có nghĩa là gì?",
+          "options": [
+            "Xin lỗi",
+            "Cảm ơn",
+            "Tạm biệt"
+          ],
+          "correctAnswer": "Cảm ơn",
+          "explanation": "谢谢 (xièxie) nghĩa là cảm ơn."
+        },
+        {
+          "prompt": "Bạn dùng từ nào để nói tạm biệt?",
+          "options": [
+            "再见",
+            "你好",
+            "谢谢"
+          ],
+          "correctAnswer": "再见",
+          "explanation": "再见 (zàijiàn) nghĩa là tạm biệt."
+        }
       ]
     }
   ],
@@ -27,10 +289,361 @@
       "level": "HSK1",
       "position": 0,
       "steps": [
-        { "type": "INTRODUCTION", "title": "Bắt đầu bằng lời chào", "content": "Trong bài học mẫu này, bạn sẽ làm quen với một cách chào phổ biến bằng tiếng Trung." },
-        { "type": "VOCABULARY", "title": "Xin chào", "content": "你好", "pinyin": "nǐ hǎo", "translation": "Xin chào" },
-        { "type": "VOCABULARY", "title": "Cảm ơn", "content": "谢谢", "pinyin": "xièxie", "translation": "Cảm ơn" },
-        { "type": "QUIZ", "title": "Thử ghi nhớ", "content": "Cụm từ nào có nghĩa là “Xin chào”?", "options": ["谢谢", "你好", "再见"], "correctAnswer": "你好", "explanation": "你好 (nǐ hǎo) là cách chào thông dụng; 谢谢 (xièxie) nghĩa là cảm ơn." }
+        {
+          "type": "INTRODUCTION",
+          "title": "Bắt đầu bằng lời chào",
+          "content": "Trong bài học mẫu này, bạn sẽ làm quen với một cách chào phổ biến bằng tiếng Trung."
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Xin chào",
+          "content": "你好",
+          "pinyin": "nǐ hǎo",
+          "translation": "Xin chào"
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Cảm ơn",
+          "content": "谢谢",
+          "pinyin": "xièxie",
+          "translation": "Cảm ơn"
+        },
+        {
+          "type": "QUIZ",
+          "title": "Thử ghi nhớ",
+          "content": "Cụm từ nào có nghĩa là “Xin chào”?",
+          "options": [
+            "谢谢",
+            "你好",
+            "再见"
+          ],
+          "correctAnswer": "你好",
+          "explanation": "你好 (nǐ hǎo) là cách chào thông dụng; 谢谢 (xièxie) nghĩa là cảm ơn."
+        }
+      ]
+    },
+    {
+      "slug": "gioi-thieu-ban-than",
+      "title": "Giới thiệu bản thân",
+      "description": "Nói tên và hỏi tên người đối diện.",
+      "level": "HSK1",
+      "position": 1,
+      "steps": [
+        {
+          "type": "INTRODUCTION",
+          "title": "Làm quen",
+          "content": "Dùng 我叫 để giới thiệu tên và 你叫什么名字 để hỏi tên. Tên riêng dưới đây chỉ là ví dụ."
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Tôi",
+          "content": "我",
+          "pinyin": "wǒ",
+          "translation": "Tôi"
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Tên là",
+          "content": "叫",
+          "pinyin": "jiào",
+          "translation": "Tên là; gọi"
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Câu mẫu",
+          "content": "我叫小明。",
+          "pinyin": "Wǒ jiào Xiǎo Míng.",
+          "translation": "Tôi tên là Tiểu Minh."
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Hỏi tên",
+          "content": "你叫什么名字？",
+          "pinyin": "Nǐ jiào shénme míngzi?",
+          "translation": "Bạn tên là gì?"
+        },
+        {
+          "type": "QUIZ",
+          "title": "Hỏi tên",
+          "content": "Câu nào dùng để hỏi tên người đối diện?",
+          "options": [
+            "你叫什么名字？",
+            "我叫小明。",
+            "谢谢！"
+          ],
+          "correctAnswer": "你叫什么名字？",
+          "explanation": "你叫什么名字？ nghĩa là Bạn tên là gì?"
+        }
+      ]
+    },
+    {
+      "slug": "so-dem-mot-den-nam",
+      "title": "Số đếm từ một đến năm",
+      "description": "Nhận biết và luyện đọc năm số đầu tiên.",
+      "level": "HSK1",
+      "position": 2,
+      "steps": [
+        {
+          "type": "INTRODUCTION",
+          "title": "Bắt đầu đếm",
+          "content": "Hãy nghe và đọc theo từng số. Chú ý thanh điệu khi luyện tập."
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Một",
+          "content": "一",
+          "pinyin": "yī",
+          "translation": "Một"
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Hai",
+          "content": "二",
+          "pinyin": "èr",
+          "translation": "Hai"
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Ba",
+          "content": "三",
+          "pinyin": "sān",
+          "translation": "Ba"
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Bốn",
+          "content": "四",
+          "pinyin": "sì",
+          "translation": "Bốn"
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Năm",
+          "content": "五",
+          "pinyin": "wǔ",
+          "translation": "Năm"
+        },
+        {
+          "type": "QUIZ",
+          "title": "Nhớ số",
+          "content": "Chữ nào là số ba?",
+          "options": [
+            "三",
+            "四",
+            "五"
+          ],
+          "correctAnswer": "三",
+          "explanation": "三 (sān) là số ba."
+        }
+      ]
+    },
+    {
+      "slug": "gia-dinh-cua-toi",
+      "title": "Gia đình của tôi",
+      "description": "Gọi tên bố, mẹ và nói về gia đình.",
+      "level": "HSK1",
+      "position": 3,
+      "steps": [
+        {
+          "type": "INTRODUCTION",
+          "title": "Nói về gia đình",
+          "content": "Làm quen với các từ chỉ người thân và từ gia đình."
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Bố",
+          "content": "爸爸",
+          "pinyin": "bàba",
+          "translation": "Bố"
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Mẹ",
+          "content": "妈妈",
+          "pinyin": "māma",
+          "translation": "Mẹ"
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Nhà; gia đình",
+          "content": "家",
+          "pinyin": "jiā",
+          "translation": "Nhà; gia đình"
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Câu mẫu",
+          "content": "这是我妈妈。",
+          "pinyin": "Zhè shì wǒ māma.",
+          "translation": "Đây là mẹ tôi."
+        },
+        {
+          "type": "QUIZ",
+          "title": "Nhớ từ",
+          "content": "妈妈 nghĩa là gì?",
+          "options": [
+            "Bố",
+            "Mẹ",
+            "Giáo viên"
+          ],
+          "correctAnswer": "Mẹ",
+          "explanation": "妈妈 (māma) nghĩa là mẹ."
+        }
+      ]
+    },
+    {
+      "slug": "an-va-uong",
+      "title": "Ăn và uống",
+      "description": "Học cách nói ăn cơm và uống nước.",
+      "level": "HSK1",
+      "position": 4,
+      "steps": [
+        {
+          "type": "INTRODUCTION",
+          "title": "Ăn uống hằng ngày",
+          "content": "Làm quen với hai động từ ăn, uống và các từ đồ ăn, đồ uống đơn giản."
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Ăn",
+          "content": "吃",
+          "pinyin": "chī",
+          "translation": "Ăn"
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Uống",
+          "content": "喝",
+          "pinyin": "hē",
+          "translation": "Uống"
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Cơm",
+          "content": "米饭",
+          "pinyin": "mǐfàn",
+          "translation": "Cơm"
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Nước",
+          "content": "水",
+          "pinyin": "shuǐ",
+          "translation": "Nước"
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Câu mẫu",
+          "content": "我喝水。",
+          "pinyin": "Wǒ hē shuǐ.",
+          "translation": "Tôi uống nước."
+        },
+        {
+          "type": "QUIZ",
+          "title": "Chọn câu phù hợp",
+          "content": "Câu nào nghĩa là Tôi uống nước?",
+          "options": [
+            "我喝水。",
+            "我吃米饭。",
+            "我叫小明。"
+          ],
+          "correctAnswer": "我喝水。",
+          "explanation": "我喝水。 (Wǒ hē shuǐ.) nghĩa là Tôi uống nước."
+        }
+      ]
+    },
+    {
+      "slug": "mua-do-don-gian",
+      "title": "Mua đồ đơn giản",
+      "description": "Tập hỏi giá và nói bạn muốn mua trà.",
+      "level": "HSK1",
+      "position": 5,
+      "steps": [
+        {
+          "type": "INTRODUCTION",
+          "title": "Khi mua đồ",
+          "content": "Bạn có thể dùng 多少钱 để hỏi giá và 买 để nói về việc mua."
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Mua",
+          "content": "买",
+          "pinyin": "mǎi",
+          "translation": "Mua"
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Trà",
+          "content": "茶",
+          "pinyin": "chá",
+          "translation": "Trà"
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Hỏi giá",
+          "content": "多少钱？",
+          "pinyin": "Duōshao qián?",
+          "translation": "Bao nhiêu tiền?"
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Câu mẫu",
+          "content": "我买茶。",
+          "pinyin": "Wǒ mǎi chá.",
+          "translation": "Tôi mua trà."
+        },
+        {
+          "type": "QUIZ",
+          "title": "Hỏi giá",
+          "content": "Bạn dùng câu nào để hỏi giá?",
+          "options": [
+            "多少钱？",
+            "你叫什么名字？",
+            "再见！"
+          ],
+          "correctAnswer": "多少钱？",
+          "explanation": "多少钱？ (Duōshao qián?) nghĩa là Bao nhiêu tiền?"
+        }
+      ]
+    },
+    {
+      "slug": "xin-loi-va-dap-lai",
+      "title": "Xin lỗi và đáp lại",
+      "description": "Luyện cách xin lỗi và đáp lại lịch sự.",
+      "level": "HSK1",
+      "position": 6,
+      "steps": [
+        {
+          "type": "INTRODUCTION",
+          "title": "Một cuộc trao đổi ngắn",
+          "content": "Khi muốn xin lỗi, bạn có thể nói 对不起. Người nghe có thể đáp lại 没关系."
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Xin lỗi",
+          "content": "对不起",
+          "pinyin": "duìbuqǐ",
+          "translation": "Xin lỗi"
+        },
+        {
+          "type": "VOCABULARY",
+          "title": "Không sao",
+          "content": "没关系",
+          "pinyin": "méi guānxi",
+          "translation": "Không sao"
+        },
+        {
+          "type": "QUIZ",
+          "title": "Đáp lại lời xin lỗi",
+          "content": "Bạn có thể đáp lại 对不起 như thế nào?",
+          "options": [
+            "没关系",
+            "多少钱",
+            "米饭"
+          ],
+          "correctAnswer": "没关系",
+          "explanation": "没关系 (méi guānxi) có thể dùng để đáp lại lời xin lỗi."
+        }
       ]
     }
   ]
