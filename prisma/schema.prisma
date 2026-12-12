@@ -83,6 +83,7 @@ model User {
   examAttempts ExamAttempt[]
   aiConversations AIConversation[]
   aiRequests AIRequest[]
+  speakingAttempts SpeakingAttempt[]
 }
 
 model Account {
@@ -232,6 +233,7 @@ model Vocabulary {
 
   curriculum Curriculum @relation(fields: [curriculumId], references: [id], onDelete: Restrict)
   progress UserVocabularyProgress[]
+  speakingAttempts SpeakingAttempt[]
 
   @@unique([curriculumId, simplified])
   @@index([curriculumId, level])
@@ -384,5 +386,18 @@ model AIRequest {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   conversation AIConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  @@index([userId, createdAt])
+}
+
+model SpeakingAttempt {
+  id           String   @id @default(cuid())
+  userId       String
+  vocabularyId String
+  transcript   String
+  contentMatch Boolean
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vocabulary Vocabulary @relation(fields: [vocabularyId], references: [id], onDelete: Cascade)
   @@index([userId, createdAt])
 }

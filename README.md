@@ -31,6 +31,8 @@ The AI tutor is optional. To enable it, set `OPENAI_API_KEY` and `OPENAI_MODEL` 
 
 Without both settings the AI interface reports that it is unavailable. Automated tests use a test provider and do not call OpenAI; a live provider connection has not yet been verified.
 
+Speaking practice uses the browser's optional speech recognition after the learner clicks to start. Some browsers send audio to their recognition service; HanYu Master stores only the recognized text when the learner chooses to save it, never the audio recording. The result compares recognized characters and does not measure pronunciation or tones.
+
 ## Checks
 
 ```powershell
