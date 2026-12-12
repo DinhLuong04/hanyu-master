@@ -18,7 +18,6 @@ import { signOut } from "@/auth";
 
 const futureItems = [
   { label: "Bài học", icon: BookOpen },
-  { label: "Luyện nghe", icon: Headphones },
   { label: "Thống kê", icon: ChartNoAxesColumnIncreasing },
 ];
 
@@ -50,6 +49,9 @@ export function AppNavigation({ name, email }: { name: string; email: string }) 
           <Link href="/app/roadmap"><Route size={18} aria-hidden="true" />Lộ trình học</Link>
           <Link href="/app/vocabulary"><Layers size={18} aria-hidden="true" />Từ vựng</Link>
           <Link href="/app/flashcards"><NotebookPen size={18} aria-hidden="true" />Flashcard</Link>
+          <Link href="/app/grammar"><BookOpen size={18} aria-hidden="true" />Ngữ pháp</Link>
+          <Link href="/app/reading"><BookOpen size={18} aria-hidden="true" />Luyện đọc</Link>
+          <Link href="/app/listening"><Headphones size={18} aria-hidden="true" />Luyện nghe</Link>
           <Link href="/app/mistakes"><BookOpen size={18} aria-hidden="true" />Sổ tay lỗi sai</Link>
           <Link href="/app/exams"><BookOpen size={18} aria-hidden="true" />Kiểm tra mẫu</Link>
           <Link href="/app/ai"><Sparkles size={18} aria-hidden="true" />Gia sư AI</Link>
