@@ -37,6 +37,11 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
     expect(premature.status()).toBe(409);
     await page.getByRole("button", { name: "Tiếp tục" }).click();
     await expect(page.getByText("Bước 2 / 4")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Nghe phát âm" })).toBeVisible();
+    await expect(page.getByLabel("Tốc độ phát âm")).toHaveValue("1");
+    await page.evaluate(() => Object.defineProperty(window, "speechSynthesis", { value: { getVoices: () => [] }, configurable: true }));
+    await page.getByRole("button", { name: "Nghe phát âm" }).click();
+    await expect(page.getByText(/Chưa tìm thấy giọng đọc tiếng Trung/)).toBeVisible();
     const duplicate = await page.request.post("/api/lessons/chao-hoi-co-ban/progress", { data: { step: 0 } });
     expect(duplicate.status()).toBe(409);
     await page.reload();
