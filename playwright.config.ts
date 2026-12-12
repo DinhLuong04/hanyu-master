@@ -13,6 +13,7 @@ export default defineConfig({
   },
   webServer: {
     command: "npm run dev",
+    env: { ...process.env, OPENAI_API_KEY: "", OPENAI_MODEL: "" },
     url: "http://127.0.0.1:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

@@ -27,6 +27,10 @@ The sample vocabulary review uses SM-2 with self-ratings: Học lại = 1, Khó 
 
 The sample exam is an original practice exercise, not an official HSK exam. It scores the percentage of correct answers, saves selections as they are made, and enforces the deadline on the server. An expired attempt is finalized while its page is open or when the learner returns; no background expiry worker is configured.
 
+The AI tutor is optional. To enable it, set `OPENAI_API_KEY` and `OPENAI_MODEL` in your local `.env` and restart the app. The chosen model must support the Responses API and be available to your OpenAI account; use incurs provider charges. The app sends the learner's message, recent conversation, level, goal and up to 20 words in their review list to OpenAI. Initial limits are two requests per minute and ten per UTC day per user, twenty requests per UTC day for the installation, a 512-token output limit per request, and conservative daily token reservation budgets. Provider-reported token usage is stored when available. These local safeguards are not a substitute for provider-side spending limits or a production security review.
+
+Without both settings the AI interface reports that it is unavailable. Automated tests use a test provider and do not call OpenAI; a live provider connection has not yet been verified.
+
 ## Checks
 
 ```powershell
