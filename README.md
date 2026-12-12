@@ -23,6 +23,8 @@ Open `http://localhost:3000`. The setup script creates a local `.env` with rando
 
 Use `npm run db:deploy` to apply committed migrations to a fresh database. When the Prisma schema changes, create a new forward migration with `npm run db:migrate -- --name <short-name>`. The sample seed is idempotent and does not overwrite existing content.
 
+The sample vocabulary review uses SM-2 with self-ratings: Học lại = 1, Khó = 3, Nhớ = 4, Dễ = 5. A failed review returns in one day; successful initial intervals are one and six days, then the prior interval is multiplied by the ease factor. Scheduling and history are stored per learner.
+
 ## Checks
 
 ```powershell

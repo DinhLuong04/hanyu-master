@@ -333,6 +333,19 @@
 .speak-controls label { display: flex; align-items: center; gap: 7px; color: var(--muted-foreground); font-size: .8rem; }
 .speak-controls select { padding: 7px; color: var(--foreground); border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
 .speak-controls p { flex-basis: 100%; margin: 0; color: var(--muted-foreground); font-size: .8rem; line-height: 1.5; }
+.word-search { display: grid; gap: 8px; margin: 20px 0; color: var(--muted-foreground); font-size: .8rem; }
+.word-search > div { display: flex; gap: 8px; }
+.word-search input { min-width: 0; flex: 1; padding: 10px; color: var(--foreground); border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
+.word-search button { padding: 10px 16px; border: 0; border-radius: 10px; color: white; background: #168342; font-weight: 700; }
+.word-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
+.word-card { min-width: 0; padding: 22px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); }
+.word-card h3 { margin: 10px 0 4px; font-size: 2.2rem; }
+.word-card > p:not(.lesson-meta) { color: var(--muted-foreground); font-size: .85rem; }
+.word-actions, .flashcard-ratings { display: flex; flex-wrap: wrap; gap: 8px; }
+.word-actions p { width: 100%; color: var(--muted-foreground); font-size: .8rem; }
+.flashcard h2 { margin: 30px 0; font-size: 3.5rem; }
+.flashcard > p:not(.eyebrow) { color: var(--muted-foreground); }
+.flashcard-ratings { margin-top: 18px; }
 .lesson-options { display: grid; gap: 10px; margin: 22px 0; padding: 0; border: 0; }
 .lesson-options legend { margin-bottom: 10px; font-size: .85rem; font-weight: 700; }
 .lesson-options label { display: flex; align-items: center; gap: 12px; padding: 13px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; }

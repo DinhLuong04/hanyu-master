@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import pg from 'pg';
 
@@ -11,6 +12,12 @@ try {
     VALUES ('sample-curriculum-v1', $1, $2, $3, 'PUBLISHED', now(), now()) ON CONFLICT (code, version) DO NOTHING`,
   [data.code, data.version, data.hskScheme]);
   const curriculum = await client.query('SELECT id FROM "Curriculum" WHERE code = $1 AND version = $2', [data.code, data.version]);
+  for (const word of data.vocabulary) {
+    const wordId = `sample-word-${createHash('sha256').update(`${data.code}:${data.version}:${word.simplified}`).digest('hex').slice(0, 20)}`;
+    await client.query(`INSERT INTO "Vocabulary" (id, "curriculumId", simplified, traditional, pinyin, "meaningVi", level, "createdAt", "updatedAt")
+      VALUES ($1, $2, $3, $4, $5, $6, $7::"HskLevel", now(), now()) ON CONFLICT ("curriculumId", simplified) DO NOTHING`,
+    [wordId, curriculum.rows[0].id, word.simplified, word.traditional ?? null, word.pinyin, word.meaningVi, word.level]);
+  }
   for (const lesson of data.lessons) {
     await client.query(`INSERT INTO "Lesson" (id, "curriculumId", slug, title, description, level, position, published, "createdAt", "updatedAt")
       VALUES ($1, $2, $3, $4, $5, $6::"HskLevel", $7, true, now(), now()) ON CONFLICT (slug) DO NOTHING`,

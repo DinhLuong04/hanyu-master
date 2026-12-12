@@ -2,6 +2,11 @@
   "code": "hanyu-sample",
   "version": "1.0",
   "hskScheme": "traditional-1-4",
+  "vocabulary": [
+    { "simplified": "你好", "traditional": "你好", "pinyin": "nǐ hǎo", "meaningVi": "Xin chào", "level": "HSK1" },
+    { "simplified": "谢谢", "traditional": "謝謝", "pinyin": "xièxie", "meaningVi": "Cảm ơn", "level": "HSK1" },
+    { "simplified": "再见", "traditional": "再見", "pinyin": "zàijiàn", "meaningVi": "Tạm biệt", "level": "HSK1" }
+  ],
   "lessons": [
     {
       "slug": "chao-hoi-co-ban",
