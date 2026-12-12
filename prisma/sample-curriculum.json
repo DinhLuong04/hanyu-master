@@ -7,6 +7,18 @@
     { "simplified": "谢谢", "traditional": "謝謝", "pinyin": "xièxie", "meaningVi": "Cảm ơn", "level": "HSK1" },
     { "simplified": "再见", "traditional": "再見", "pinyin": "zàijiàn", "meaningVi": "Tạm biệt", "level": "HSK1" }
   ],
+  "exams": [
+    {
+      "slug": "kiem-tra-mau-hsk1",
+      "title": "Kiểm tra mẫu: Chào hỏi",
+      "durationMinutes": 10,
+      "questions": [
+        { "prompt": "Cụm từ nào có nghĩa là “Xin chào”?", "options": ["你好", "谢谢", "再见"], "correctAnswer": "你好", "explanation": "你好 (nǐ hǎo) nghĩa là xin chào." },
+        { "prompt": "谢谢 có nghĩa là gì?", "options": ["Xin lỗi", "Cảm ơn", "Tạm biệt"], "correctAnswer": "Cảm ơn", "explanation": "谢谢 (xièxie) nghĩa là cảm ơn." },
+        { "prompt": "Bạn dùng từ nào để nói tạm biệt?", "options": ["再见", "你好", "谢谢"], "correctAnswer": "再见", "explanation": "再见 (zàijiàn) nghĩa là tạm biệt." }
+      ]
+    }
+  ],
   "lessons": [
     {
       "slug": "chao-hoi-co-ban",

@@ -80,6 +80,7 @@ async function Dashboard() {
       <section className="dashboard-empty" aria-labelledby="activity-title">
         <h3 id="activity-title">Tiến độ học sẽ xuất hiện tại đây</h3>
         <p>Thời gian, từ vựng và bài học chỉ được hiển thị sau khi có hoạt động học thực tế được lưu.</p>
+        <p><Link href="/app/mistakes" className="lesson-link">Sổ tay lỗi sai →</Link> · <Link href="/app/exams" className="lesson-link">Bài kiểm tra mẫu →</Link></p>
       </section>
     </>
   );

@@ -25,6 +25,8 @@ Use `npm run db:deploy` to apply committed migrations to a fresh database. When 
 
 The sample vocabulary review uses SM-2 with self-ratings: Học lại = 1, Khó = 3, Nhớ = 4, Dễ = 5. A failed review returns in one day; successful initial intervals are one and six days, then the prior interval is multiplied by the ease factor. Scheduling and history are stored per learner.
 
+The sample exam is an original practice exercise, not an official HSK exam. It scores the percentage of correct answers, saves selections as they are made, and enforces the deadline on the server. An expired attempt is finalized while its page is open or when the learner returns; no background expiry worker is configured.
+
 ## Checks
 
 ```powershell

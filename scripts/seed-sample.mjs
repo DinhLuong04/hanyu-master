@@ -18,6 +18,18 @@ try {
       VALUES ($1, $2, $3, $4, $5, $6, $7::"HskLevel", now(), now()) ON CONFLICT ("curriculumId", simplified) DO NOTHING`,
     [wordId, curriculum.rows[0].id, word.simplified, word.traditional ?? null, word.pinyin, word.meaningVi, word.level]);
   }
+  for (const exam of data.exams) {
+    await client.query(`INSERT INTO "Exam" (id, "curriculumId", slug, title, "durationMinutes", published, "createdAt", "updatedAt")
+      VALUES ($1, $2, $3, $4, $5, true, now(), now()) ON CONFLICT (slug) DO NOTHING`,
+    [`sample-${exam.slug}`, curriculum.rows[0].id, exam.slug, exam.title, exam.durationMinutes]);
+    const existing = await client.query('SELECT id FROM "Exam" WHERE slug = $1 AND "curriculumId" = $2', [exam.slug, curriculum.rows[0].id]);
+    if (existing.rowCount !== 1) throw new Error('Sample exam slug belongs to another curriculum.');
+    for (const [position, question] of exam.questions.entries()) {
+      await client.query(`INSERT INTO "ExamQuestion" (id, "examId", position, prompt, options, "correctAnswer", explanation)
+        VALUES ($1, $2, $3, $4, $5, $6, $7) ON CONFLICT ("examId", position) DO NOTHING`,
+      [`sample-${exam.slug}-${position}`, existing.rows[0].id, position, question.prompt, question.options, question.correctAnswer, question.explanation]);
+    }
+  }
   for (const lesson of data.lessons) {
     await client.query(`INSERT INTO "Lesson" (id, "curriculumId", slug, title, description, level, position, published, "createdAt", "updatedAt")
       VALUES ($1, $2, $3, $4, $5, $6::"HskLevel", $7, true, now(), now()) ON CONFLICT (slug) DO NOTHING`,
