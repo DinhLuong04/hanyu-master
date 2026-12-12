@@ -59,7 +59,7 @@ export function AppNavigation({ name, email }: { name: string; email: string }) 
               <Icon size={18} aria-hidden="true" /><span>{label}</span><small>Sắp tới</small>
             </div>
           ))}
-          <div className="nav-disabled" aria-disabled="true"><Settings size={18} aria-hidden="true" /><span>Cài đặt</span><small>Sắp tới</small></div>
+          <Link href="/app/settings"><Settings size={18} aria-hidden="true" />Cài đặt</Link>
         </nav>
         <div className="sidebar-bottom">
           <div className="sidebar-user">

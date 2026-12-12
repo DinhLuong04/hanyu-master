@@ -45,6 +45,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   callbacks: {
     async jwt({ token, user }) {
       if (user?.id) token.sub = user.id;
+      if (!token.sub || !(await prisma.user.findUnique({ where: { id: token.sub }, select: { id: true } }))) return null;
       return token;
     },
     async session({ session, token }) {

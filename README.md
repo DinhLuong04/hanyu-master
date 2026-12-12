@@ -33,6 +33,8 @@ Without both settings the AI interface reports that it is unavailable. Automated
 
 Speaking practice uses the browser's optional speech recognition after the learner clicks to start. Some browsers send audio to their recognition service; HanYu Master stores only the recognized text when the learner chooses to save it, never the audio recording. The result compares recognized characters and does not measure pronunciation or tones.
 
+In Cài đặt → Dữ liệu cá nhân, learners can export their own data as JSON or delete their account and associated learning data after confirming their password. Five incorrect deletion-password attempts lock that action for 15 minutes. Existing JWT sessions are checked against the user record and stop authorizing access after deletion.
+
 ## Checks
 
 ```powershell

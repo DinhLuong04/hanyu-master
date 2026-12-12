@@ -99,7 +99,7 @@ async function Dashboard() {
       <section className="dashboard-empty" aria-labelledby="activity-title">
         <h3 id="activity-title">Tiếp tục luyện tập</h3>
         <p>Những hoạt động dưới đây sử dụng dữ liệu đã được lưu vào tài khoản của bạn.</p>
-        <p><Link href="/app/mistakes" className="lesson-link">Sổ tay lỗi sai →</Link> · <Link href="/app/exams" className="lesson-link">Bài kiểm tra mẫu →</Link> · <Link href="/app/ai" className="lesson-link">Gia sư AI →</Link> · <Link href="/app/speaking" className="lesson-link">Luyện nói →</Link></p>
+        <p><Link href="/app/mistakes" className="lesson-link">Sổ tay lỗi sai →</Link> · <Link href="/app/exams" className="lesson-link">Bài kiểm tra mẫu →</Link> · <Link href="/app/ai" className="lesson-link">Gia sư AI →</Link> · <Link href="/app/speaking" className="lesson-link">Luyện nói →</Link> · <Link href="/app/settings" className="lesson-link">Dữ liệu cá nhân →</Link></p>
       </section>
     </>
   );
