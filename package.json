@@ -15,7 +15,7 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
-    "db:seed": "prisma db seed",
+    "db:seed": "node scripts/seed-sample.mjs",
     "setup:env": "node scripts/create-local-env.mjs",
     "postinstall": "prisma generate"
   },

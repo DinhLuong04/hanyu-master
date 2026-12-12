@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { ArrowRight, BookOpen, CalendarDays, Target } from "lucide-react";
 import { auth } from "@/auth";
 import { Button } from "@/components/ui/button";
@@ -21,7 +22,11 @@ const levelNames = {
   HSK4: "HSK 4",
 } as const;
 
-export default async function LearningHomePage() {
+export default function LearningHomePage() {
+  return <Suspense fallback={<p role="status">Đang tải tổng quan…</p>}><Dashboard /></Suspense>;
+}
+
+async function Dashboard() {
   const session = await auth();
   if (!session?.user?.id) return null;
 
@@ -67,8 +72,8 @@ export default async function LearningHomePage() {
         </CardContent></Card>
         <Card className="dashboard-card"><CardContent>
           <span className="dashboard-card-label"><BookOpen size={17} aria-hidden="true" /> Bài học</span>
-          <strong>Chưa có bài học</strong>
-          <p>Giáo trình mẫu sẽ được thêm ở giai đoạn tiếp theo.</p>
+          <strong>Bài học mẫu</strong>
+          <p><Link href="/app/roadmap">Xem lộ trình và bắt đầu học →</Link></p>
         </CardContent></Card>
       </div>
 
