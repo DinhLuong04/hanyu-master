@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowRight, BookOpen, CalendarDays, Target } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarDays, Layers, Target } from "lucide-react";
 import { auth } from "@/auth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -30,19 +30,27 @@ async function Dashboard() {
   const session = await auth();
   if (!session?.user?.id) return null;
 
-  const user = await prisma.user.findUnique({
-    where: { id: session.user.id },
-    select: {
-      profile: {
-        select: {
-          currentLevel: true,
-          goal: true,
-          dailyStudyMinutes: true,
-          onboardingCompletedAt: true,
+  const userId = session.user.id;
+  const now = new Date();
+  const [user, activeLesson, completedLessons, wordsInReview, dueCards] = await Promise.all([
+    prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        profile: {
+          select: {
+            currentLevel: true,
+            goal: true,
+            dailyStudyMinutes: true,
+            onboardingCompletedAt: true,
+          },
         },
       },
-    },
-  });
+    }),
+    prisma.userLessonProgress.findFirst({ where: { userId, currentStep: { gt: 0 }, completedAt: null, lesson: { published: true, curriculum: { status: "PUBLISHED" } } }, orderBy: { updatedAt: "desc" }, select: { lesson: { select: { title: true, slug: true } } } }),
+    prisma.userLessonProgress.count({ where: { userId, completedAt: { not: null }, lesson: { published: true, curriculum: { status: "PUBLISHED" } } } }),
+    prisma.userVocabularyProgress.count({ where: { userId, inReview: true, vocabulary: { curriculum: { status: "PUBLISHED" } } } }),
+    prisma.userVocabularyProgress.count({ where: { userId, inReview: true, nextReviewAt: { lte: now }, vocabulary: { curriculum: { status: "PUBLISHED" } } } }),
+  ]);
   const profile = user?.profile;
   const completedOnboarding = Boolean(profile?.onboardingCompletedAt);
   const firstName = session.user.name?.trim().split(/\s+/).at(-1) ?? "bạn";
@@ -55,8 +63,9 @@ async function Dashboard() {
       <section className="dashboard-welcome" aria-labelledby="welcome-title">
         <p className="eyebrow">你的学习空间 · KHÔNG GIAN HỌC CỦA BẠN</p>
         <h2 id="welcome-title">Xin chào, {firstName}.</h2>
-        <p>{completedOnboarding ? "Mục tiêu của bạn đã sẵn sàng. Từng buổi học tiếp theo sẽ được lưu vào tiến độ cá nhân." : "Hành trình của bạn bắt đầu từ đây. Chọn mục tiêu và nhịp học để tạo lộ trình phù hợp."}</p>
+        <p>{completedOnboarding ? "Mục tiêu của bạn đã được lưu. Từng buổi học tiếp theo sẽ được lưu vào tiến độ cá nhân." : "Hành trình của bạn bắt đầu từ đây. Chọn mục tiêu và nhịp học phù hợp với bạn."}</p>
         {!completedOnboarding && <Button asChild className="dashboard-action"><Link href="/app/onboarding">Thiết lập mục tiêu học <ArrowRight aria-hidden="true" /></Link></Button>}
+        {completedOnboarding && <Button asChild className="dashboard-action"><Link href={activeLesson ? `/app/lessons/${activeLesson.lesson.slug}` : "/app/roadmap"}>{activeLesson ? "Tiếp tục bài đang học" : "Xem lộ trình học"}<ArrowRight aria-hidden="true" /></Link></Button>}
       </section>
 
       <div className="dashboard-grid">
@@ -72,14 +81,24 @@ async function Dashboard() {
         </CardContent></Card>
         <Card className="dashboard-card"><CardContent>
           <span className="dashboard-card-label"><BookOpen size={17} aria-hidden="true" /> Bài học</span>
-          <strong>Bài học mẫu</strong>
-          <p><Link href="/app/roadmap">Xem lộ trình và bắt đầu học →</Link></p>
+          <strong>{completedLessons} bài hoàn thành</strong>
+          <p>{activeLesson ? `Đang học: ${activeLesson.lesson.title}` : "Bắt đầu một bài trong lộ trình mẫu"}</p>
+        </CardContent></Card>
+        <Card className="dashboard-card"><CardContent>
+          <span className="dashboard-card-label"><Layers size={17} aria-hidden="true" /> Từ trong danh sách ôn</span>
+          <strong>{wordsInReview} từ</strong>
+          <p><Link href="/app/vocabulary">Xem từ vựng mẫu →</Link></p>
+        </CardContent></Card>
+        <Card className="dashboard-card"><CardContent>
+          <span className="dashboard-card-label"><CalendarDays size={17} aria-hidden="true" /> Thẻ đến hạn</span>
+          <strong>{dueCards} thẻ</strong>
+          <p><Link href="/app/flashcards">Mở ôn tập →</Link></p>
         </CardContent></Card>
       </div>
 
       <section className="dashboard-empty" aria-labelledby="activity-title">
-        <h3 id="activity-title">Tiến độ học sẽ xuất hiện tại đây</h3>
-        <p>Thời gian, từ vựng và bài học chỉ được hiển thị sau khi có hoạt động học thực tế được lưu.</p>
+        <h3 id="activity-title">Tiếp tục luyện tập</h3>
+        <p>Những hoạt động dưới đây sử dụng dữ liệu đã được lưu vào tài khoản của bạn.</p>
         <p><Link href="/app/mistakes" className="lesson-link">Sổ tay lỗi sai →</Link> · <Link href="/app/exams" className="lesson-link">Bài kiểm tra mẫu →</Link></p>
       </section>
     </>

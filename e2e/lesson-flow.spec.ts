@@ -47,6 +47,10 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
     expect(duplicate.status()).toBe(409);
     await page.reload();
     await expect(page.getByText("Bước 2 / 4")).toBeVisible();
+    await page.goto("/app");
+    await expect(page.getByText("Đang học: Lời chào đầu tiên")).toBeVisible();
+    await page.getByRole("link", { name: "Tiếp tục bài đang học" }).click();
+    await expect(page.getByText("Bước 2 / 4")).toBeVisible();
     await page.getByRole("button", { name: "Tiếp tục" }).click();
     await expect(page.getByText("Bước 3 / 4")).toBeVisible();
     await page.getByRole("button", { name: "Tiếp tục" }).click();
@@ -72,6 +76,8 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
     await expect(page.getByText("ĐÃ SỬA · 2 LẦN TRẢ LỜI SAI")).toBeVisible();
     await page.goto("/app/roadmap");
     await expect(page.getByText("Đã hoàn thành")).toBeVisible();
+    await page.goto("/app");
+    await expect(page.getByText("1 bài hoàn thành")).toBeVisible();
 
     await page.goto("/app/vocabulary?q=你好");
     const word = page.locator("article").filter({ has: page.getByRole("heading", { name: "你好" }) });
@@ -84,6 +90,9 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
     const storedCard = await db.query('SELECT p.id, p.revision FROM "UserVocabularyProgress" p JOIN "User" u ON u.id = p."userId" WHERE u.email = $1', [email]);
     expect(storedCard.rowCount).toBe(1);
     const card: { id: string; revision: number } = storedCard.rows[0];
+    await page.goto("/app");
+    await expect(page.getByText("1 từ", { exact: true })).toBeVisible();
+    await expect(page.getByText("1 thẻ", { exact: true })).toBeVisible();
 
     await page.goto("/app/exams");
     await page.getByRole("button", { name: "Bắt đầu hoặc tiếp tục" }).click();
@@ -109,6 +118,8 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
       await otherPage.getByLabel("Mật khẩu").fill(password);
       await otherPage.getByRole("button", { name: "Tạo tài khoản" }).click();
       await expect(otherPage).toHaveURL(/\/app$/);
+      await expect(otherPage.getByText("0 bài hoàn thành")).toBeVisible();
+      await expect(otherPage.getByText("0 từ", { exact: true })).toBeVisible();
       await otherPage.goto("/app/lessons/chao-hoi-co-ban");
       await expect(otherPage.getByText("Bước 1 / 4")).toBeVisible();
       await otherPage.goto("/app/mistakes");
@@ -145,6 +156,8 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
     expect(duplicateReview.status()).toBe(409);
     await page.reload();
     await expect(page.getByRole("heading", { name: "Không có thẻ đến hạn" })).toBeVisible();
+    await page.goto("/app");
+    await expect(page.getByText("0 thẻ", { exact: true })).toBeVisible();
     const history = await db.query('SELECT "reviewCount", "nextReviewAt" FROM "UserVocabularyProgress" WHERE id = $1', [card.id]);
     expect(history.rows[0].reviewCount).toBe(1);
     expect(new Date(history.rows[0].nextReviewAt).getTime()).toBeGreaterThan(Date.now());
