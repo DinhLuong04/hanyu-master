@@ -52,6 +52,7 @@ export function AppNavigation({ name, email }: { name: string; email: string }) 
           <Link href="/app/roadmap"><Route size={18} aria-hidden="true" />Lộ trình học</Link>
           <Link href="/app/vocabulary"><Layers size={18} aria-hidden="true" />Từ vựng</Link>
           <Link href="/app/flashcards"><NotebookPen size={18} aria-hidden="true" />Flashcard</Link>
+          <Link href="/app/mistakes"><BookOpen size={18} aria-hidden="true" />Sổ tay lỗi sai</Link>
           {futureItems.map(({ label, icon: Icon }) => (
             <div className="nav-disabled" aria-disabled="true" key={label}>
               <Icon size={18} aria-hidden="true" /><span>{label}</span><small>Sắp tới</small>

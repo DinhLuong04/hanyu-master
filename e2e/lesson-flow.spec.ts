@@ -55,6 +55,12 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
     await page.getByRole("radio", { name: "谢谢" }).check();
     await page.getByRole("button", { name: "Kiểm tra" }).click();
     await expect(page.getByText("Chưa đúng. Hãy thử lại nhé.")).toBeVisible();
+    await page.getByRole("button", { name: "Kiểm tra" }).click();
+    await expect(page.getByText("Chưa đúng. Hãy thử lại nhé.")).toBeVisible();
+    await page.goto("/app/mistakes");
+    await expect(page.getByText("CẦN ÔN · 2 LẦN TRẢ LỜI SAI")).toBeVisible();
+    await expect(page.getByText(/Câu trả lời gần nhất/)).toContainText("谢谢");
+    await page.goto("/app/lessons/chao-hoi-co-ban");
     await page.reload();
     await expect(page.getByText("Bước 4 / 4")).toBeVisible();
     await page.getByRole("radio", { name: "你好" }).check();
@@ -62,7 +68,9 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
     await expect(page.getByRole("heading", { name: "Bạn đã hoàn thành!" })).toBeVisible();
     await page.reload();
     await expect(page.getByRole("heading", { name: "Bạn đã hoàn thành!" })).toBeVisible();
-    await page.getByRole("link", { name: "Trở về lộ trình" }).click();
+    await page.goto("/app/mistakes");
+    await expect(page.getByText("ĐÃ SỬA · 2 LẦN TRẢ LỜI SAI")).toBeVisible();
+    await page.goto("/app/roadmap");
     await expect(page.getByText("Đã hoàn thành")).toBeVisible();
 
     await page.goto("/app/vocabulary?q=你好");
@@ -88,6 +96,8 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
       await expect(otherPage).toHaveURL(/\/app$/);
       await otherPage.goto("/app/lessons/chao-hoi-co-ban");
       await expect(otherPage.getByText("Bước 1 / 4")).toBeVisible();
+      await otherPage.goto("/app/mistakes");
+      await expect(otherPage.getByRole("heading", { name: "Chưa có lỗi sai nào" })).toBeVisible();
       const foreignReview = await otherPage.request.post(`/api/flashcards/${card.id}/review`, { data: { rating: "GOOD", revision: card.revision } });
       expect(foreignReview.status()).toBe(409);
     } finally {

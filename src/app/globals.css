@@ -341,6 +341,10 @@
 .word-card { min-width: 0; padding: 22px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); }
 .word-card h3 { margin: 10px 0 4px; font-size: 2.2rem; }
 .word-card > p:not(.lesson-meta) { color: var(--muted-foreground); font-size: .85rem; }
+.mistake-card { padding: 22px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); }
+.mistake-card h3 { margin: 8px 0 16px; font-size: 1rem; }
+.mistake-card > p:not(.lesson-meta) { color: var(--muted-foreground); font-size: .85rem; line-height: 1.6; }
+.mistake-card strong { color: var(--foreground); }
 .word-actions, .flashcard-ratings { display: flex; flex-wrap: wrap; gap: 8px; }
 .word-actions p { width: 100%; color: var(--muted-foreground); font-size: .8rem; }
 .flashcard h2 { margin: 30px 0; font-size: 3.5rem; }
