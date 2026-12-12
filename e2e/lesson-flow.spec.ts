@@ -101,6 +101,31 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
     expect(unavailable.status()).toBe(503);
     await db.query('INSERT INTO "AIConversation" (id, "userId", title, "createdAt", "updatedAt") SELECT $1, id, $2, now(), now() FROM "User" WHERE email = $3', [conversationId, "Riêng tư kiểm thử", email]);
 
+    await page.goto("/app/speaking");
+    await page.getByLabel("Chọn từ mẫu").selectOption({ label: "你好 · nǐ hǎo · Xin chào" });
+    await page.evaluate(() => {
+      Object.defineProperty(window, "SpeechRecognition", { value: undefined, configurable: true });
+      Object.defineProperty(window, "webkitSpeechRecognition", { value: undefined, configurable: true });
+    });
+    await page.getByRole("button", { name: "Bắt đầu nói" }).click();
+    await expect(page.getByText("Trình duyệt này chưa hỗ trợ nhận dạng giọng nói.")).toBeVisible();
+    await page.evaluate(() => {
+      class TestRecognition {
+        onresult: ((event: { results: { transcript: string }[][] }) => void) | null = null;
+        onend: (() => void) | null = null;
+        start() { queueMicrotask(() => { this.onresult?.({ results: [[{ transcript: "你好" }]] }); this.onend?.(); }); }
+        stop() { this.onend?.(); }
+        abort() {}
+      }
+      Object.defineProperty(window, "SpeechRecognition", { value: TestRecognition, configurable: true });
+    });
+    await page.getByRole("button", { name: "Bắt đầu nói" }).click();
+    await expect(page.getByText(/Trình duyệt nhận dạng:/)).toContainText("你好");
+    await page.getByRole("button", { name: "Lưu kết quả" }).click();
+    await expect(page.getByText("Đã lưu: chữ được nhận dạng khớp với từ mẫu.")).toBeVisible();
+    await page.reload();
+    await expect(page.getByText("你好: 你好 — Chữ nhận dạng khớp")).toBeVisible();
+
     await page.goto("/app/exams");
     await page.getByRole("button", { name: "Bắt đầu hoặc tiếp tục" }).click();
     await expect(page).toHaveURL(/\/app\/exams\/.+/);
@@ -133,6 +158,8 @@ test("learner onboarding and lesson progress persist across reloads", async ({ p
       await expect(otherPage.getByRole("heading", { name: "Chưa có lỗi sai nào" })).toBeVisible();
       await otherPage.goto(`/app/ai?c=${conversationId}`);
       await expect(otherPage.getByRole("heading", { name: "Trang này chưa có trong lộ trình." })).toBeVisible();
+      await otherPage.goto("/app/speaking");
+      await expect(otherPage.getByText("Chưa có kết quả được lưu.")).toBeVisible();
       const foreignReview = await otherPage.request.post(`/api/flashcards/${card.id}/review`, { data: { rating: "GOOD", revision: card.revision } });
       expect(foreignReview.status()).toBe(409);
       const foreignExam = await otherPage.request.post(`/api/exam-attempts/${examId}/submit`, { data: { automatic: false } });
