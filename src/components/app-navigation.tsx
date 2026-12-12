@@ -17,7 +17,6 @@ import { Button } from "@/components/ui/button";
 import { signOut } from "@/auth";
 
 const futureItems = [
-  { label: "Lộ trình học", icon: Route },
   { label: "Bài học", icon: BookOpen },
   { label: "Từ vựng", icon: Layers },
   { label: "Flashcard", icon: NotebookPen },
@@ -51,7 +50,8 @@ export function AppNavigation({ name, email }: { name: string; email: string }) 
         <Link href="/" className="brand-lockup"><BrandMark /><span>HanYu <strong>Master</strong></span></Link>
         <nav className="app-nav" aria-label="Điều hướng học tập">
           <p className="nav-label">KHÔNG GIAN HỌC</p>
-          <Link href="/app" aria-current="page"><Home size={18} aria-hidden="true" />Tổng quan</Link>
+          <Link href="/app"><Home size={18} aria-hidden="true" />Tổng quan</Link>
+          <Link href="/app/roadmap"><Route size={18} aria-hidden="true" />Lộ trình học</Link>
           {futureItems.map(({ label, icon: Icon }) => (
             <div className="nav-disabled" aria-disabled="true" key={label}>
               <Icon size={18} aria-hidden="true" /><span>{label}</span><small>Sắp tới</small>
@@ -74,8 +74,8 @@ export function AppNavigation({ name, email }: { name: string; email: string }) 
       </header>
 
       <nav className="app-mobile-nav" aria-label="Điều hướng chính">
-        <Link href="/app" aria-current="page"><Home size={19} aria-hidden="true" />Tổng quan</Link>
-        <span aria-disabled="true"><Route size={19} aria-hidden="true" />Lộ trình</span>
+        <Link href="/app"><Home size={19} aria-hidden="true" />Tổng quan</Link>
+        <Link href="/app/roadmap"><Route size={19} aria-hidden="true" />Lộ trình</Link>
         <span aria-disabled="true"><Layers size={19} aria-hidden="true" />Từ vựng</span>
         <span aria-disabled="true"><NotebookPen size={19} aria-hidden="true" />Ôn tập</span>
       </nav>

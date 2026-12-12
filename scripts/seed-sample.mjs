@@ -1,0 +1,33 @@
+import 'dotenv/config';
+import { readFile } from 'node:fs/promises';
+import pg from 'pg';
+
+const data = JSON.parse(await readFile(new URL('../prisma/sample-curriculum.json', import.meta.url), 'utf8'));
+const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+await client.connect();
+try {
+  await client.query('BEGIN');
+  await client.query(`INSERT INTO "Curriculum" (id, code, version, "hskScheme", status, "createdAt", "updatedAt")
+    VALUES ('sample-curriculum-v1', $1, $2, $3, 'PUBLISHED', now(), now()) ON CONFLICT (code, version) DO NOTHING`,
+  [data.code, data.version, data.hskScheme]);
+  const curriculum = await client.query('SELECT id FROM "Curriculum" WHERE code = $1 AND version = $2', [data.code, data.version]);
+  for (const lesson of data.lessons) {
+    await client.query(`INSERT INTO "Lesson" (id, "curriculumId", slug, title, description, level, position, published, "createdAt", "updatedAt")
+      VALUES ($1, $2, $3, $4, $5, $6::"HskLevel", $7, true, now(), now()) ON CONFLICT (slug) DO NOTHING`,
+    [`sample-${lesson.slug}`, curriculum.rows[0].id, lesson.slug, lesson.title, lesson.description, lesson.level, lesson.position]);
+    const existing = await client.query('SELECT id FROM "Lesson" WHERE slug = $1 AND "curriculumId" = $2', [lesson.slug, curriculum.rows[0].id]);
+    if (existing.rowCount !== 1) throw new Error('Sample lesson slug belongs to another curriculum.');
+    for (const [position, step] of lesson.steps.entries()) {
+      await client.query(`INSERT INTO "LessonStep" (id, "lessonId", position, type, title, content, pinyin, translation, options, "correctAnswer", explanation)
+        VALUES ($1, $2, $3, $4::"LessonStepType", $5, $6, $7, $8, $9, $10, $11) ON CONFLICT ("lessonId", position) DO NOTHING`,
+      [`sample-${lesson.slug}-${position}`, existing.rows[0].id, position, step.type, step.title, step.content, step.pinyin ?? null, step.translation ?? null, step.options ?? [], step.correctAnswer ?? null, step.explanation ?? null]);
+    }
+  }
+  await client.query('COMMIT');
+  console.log('Sample curriculum is available.');
+} catch (error) {
+  await client.query('ROLLBACK');
+  throw error;
+} finally {
+  await client.end();
+}

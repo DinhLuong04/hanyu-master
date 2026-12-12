@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { OnboardingForm } from "@/features/onboarding/onboarding-form";
@@ -6,7 +7,11 @@ import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = { title: "Mục tiêu học" };
 
-export default async function OnboardingPage() {
+export default function OnboardingPage() {
+  return <Suspense fallback={<p role="status">Đang tải mục tiêu học…</p>}><OnboardingContent /></Suspense>;
+}
+
+async function OnboardingContent() {
   const session = await auth();
   if (!session?.user?.id) redirect("/login");
 

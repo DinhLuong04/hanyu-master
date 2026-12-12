@@ -40,6 +40,12 @@ enum CurriculumStatus {
   ARCHIVED
 }
 
+enum LessonStepType {
+  INTRODUCTION
+  VOCABULARY
+  QUIZ
+}
+
 model User {
   id            String   @id @default(cuid())
   name          String?
@@ -55,6 +61,7 @@ model User {
   sessions   Session[]
   profile    UserProfile?
   preference UserPreference?
+  lessonProgress UserLessonProgress[]
 }
 
 model Account {
@@ -128,6 +135,62 @@ model Curriculum {
   createdAt DateTime         @default(now())
   updatedAt DateTime         @updatedAt
 
+  lessons Lesson[]
+
   @@unique([code, version])
   @@index([status, hskScheme])
+}
+
+model Lesson {
+  id           String   @id @default(cuid())
+  curriculumId String
+  slug         String   @unique
+  title        String
+  description  String
+  level        HskLevel
+  position     Int
+  published    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  curriculum Curriculum           @relation(fields: [curriculumId], references: [id], onDelete: Restrict)
+  steps      LessonStep[]
+  progress   UserLessonProgress[]
+
+  @@unique([curriculumId, position])
+  @@index([curriculumId, published, position])
+}
+
+model LessonStep {
+  id            String         @id @default(cuid())
+  lessonId      String
+  position      Int
+  type          LessonStepType
+  title         String
+  content       String
+  pinyin        String?
+  translation   String?
+  options       String[]
+  correctAnswer String?
+  explanation   String?
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([lessonId, position])
+}
+
+model UserLessonProgress {
+  id          String    @id @default(cuid())
+  userId      String
+  lessonId    String
+  currentStep Int       @default(0)
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@index([userId, updatedAt])
 }

@@ -14,13 +14,14 @@ A Vietnamese-language Chinese learning application for Simplified Chinese, from 
 npm install
 npm run setup:env
 docker compose up -d --wait
-npm run db:migrate -- --name init
+npm run db:deploy
+npm run db:seed
 npm run dev
 ```
 
 Open `http://localhost:3000`. The setup script creates a local `.env` with random credentials and refuses to overwrite an existing file. Keep `.env` private; `.env.example` contains placeholders only.
 
-When the Prisma schema changes, create a new forward migration with `npm run db:migrate -- --name <short-name>`. Use `npm run db:deploy` only to apply committed migrations in CI or a deployment environment.
+Use `npm run db:deploy` to apply committed migrations to a fresh database. When the Prisma schema changes, create a new forward migration with `npm run db:migrate -- --name <short-name>`. The sample seed is idempotent and does not overwrite existing content.
 
 ## Checks
 

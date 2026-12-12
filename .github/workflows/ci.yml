@@ -59,6 +59,9 @@ jobs:
       - name: Apply committed migrations
         run: npm run db:deploy
 
+      - name: Load sample curriculum
+        run: npm run db:seed
+
       - name: Lint
         run: npm run lint
 

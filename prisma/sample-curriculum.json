@@ -1,0 +1,20 @@
+{
+  "code": "hanyu-sample",
+  "version": "1.0",
+  "hskScheme": "traditional-1-4",
+  "lessons": [
+    {
+      "slug": "chao-hoi-co-ban",
+      "title": "Lời chào đầu tiên",
+      "description": "Học cách chào hỏi bằng tiếng Trung và kiểm tra cách dùng.",
+      "level": "HSK1",
+      "position": 0,
+      "steps": [
+        { "type": "INTRODUCTION", "title": "Bắt đầu bằng lời chào", "content": "Trong bài học mẫu này, bạn sẽ làm quen với một cách chào phổ biến bằng tiếng Trung." },
+        { "type": "VOCABULARY", "title": "Xin chào", "content": "你好", "pinyin": "nǐ hǎo", "translation": "Xin chào" },
+        { "type": "VOCABULARY", "title": "Cảm ơn", "content": "谢谢", "pinyin": "xièxie", "translation": "Cảm ơn" },
+        { "type": "QUIZ", "title": "Thử ghi nhớ", "content": "Cụm từ nào có nghĩa là “Xin chào”?", "options": ["谢谢", "你好", "再见"], "correctAnswer": "你好", "explanation": "你好 (nǐ hǎo) là cách chào thông dụng; 谢谢 (xièxie) nghĩa là cảm ơn." }
+      ]
+    }
+  ]
+}

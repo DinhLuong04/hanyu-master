@@ -11,8 +11,8 @@
 | Phase | Status | Evidence |
 |---|---|---|
 | 0 — Planning | Complete | Product requirements, architecture, database outline, and phased roadmap are documented. |
-| 1 — Foundation | In progress | Next.js/TypeScript/Tailwind/shadcn scaffold, Auth.js registration/login, PostgreSQL/Prisma, local Compose/env setup, responsive shell, local skills, and CI workflow are present. Initial Prisma migration applied to local PostgreSQL. Registration and login have not yet been verified end to end. |
-| 2 — Core learning | In progress | Onboarding persists learner profile and dashboard reads it. HSK roadmap, vocabulary, grammar, and resumable lesson engine remain to implement. |
+| 1 — Foundation | In progress | Next.js/TypeScript/Tailwind/shadcn scaffold, Auth.js registration/login, PostgreSQL/Prisma, local Compose/env setup, responsive shell, local skills, and CI workflow are present. Browser registration and automatic sign-in were exercised locally. Password recovery, email verification and production hardening remain open. |
+| 2 — Core learning | In progress | Onboarding persists learner profile. A labeled sample curriculum and one four-step sample lesson are stored in PostgreSQL. Learners can resume, answer a server-scored question, and complete the lesson. Full HSK roadmap, vocabulary/grammar modules, broader lesson types, placement test, and personalized learning path remain open. |
 | 3 — Practice | Not started | — |
 | 4 — Audio | Not started | — |
 | 5 — AI tutor | Not started | — |
@@ -29,19 +29,20 @@
 - Curriculum is sample content only; no complete HSK dataset or license is included.
 - Email verification, password recovery, and production rate limiting are not implemented yet.
 - Local `.env` is ignored and contains randomly generated local credentials; never print, commit, or copy it.
-- `origin` points to `https://github.com/DinhLuong04/hanyu-master`; commit `6641d9a` is on the remote `main`. Repository visibility has not been verified. `.env` and generated Prisma output are ignored.
-- GitHub MCP is configured for `GITHUB_PAT_TOKEN` but authentication and tool access have not been verified. Remote branch protection and GitHub Actions status remain to be checked.
+- `origin` points to `https://github.com/DinhLuong04/hanyu-master`; the repository was observed as public on 12 December 2026. `.env` and generated Prisma output are ignored. `main` was observed without branch protection.
+- GitHub MCP authenticated as the repository owner. PR #1 passed GitHub CI and was merged. Branch protection remains unconfigured.
 
 ## Latest verification evidence
 
 | Check | Result |
 |---|---|
 | `docker compose up -d --wait` | PASS — PostgreSQL 17.11 container became healthy. |
-| `npm run db:migrate -- --name init` | PASS — initial forward migration created and applied to local PostgreSQL. |
-| `npm run build` | PASS — optimized Next.js build completed; `/app` and `/app/onboarding` use partial prerendering for request-time session data. |
+| `npm run db:migrate -- --name sample_lessons` | PASS — forward migration applied to local PostgreSQL. |
+| `npm run db:seed` | PASS twice — labeled sample curriculum loaded without overwriting existing records. |
+| `npm run build` | PASS — production build completed with roadmap and lesson routes. |
 | `npm run typecheck` | PASS — `tsc --noEmit`. |
 | `npm run lint` | PASS — ESLint. |
 | `npm run test` | PASS — 1 file, 4 tests. |
-| `npm run test:e2e` | PASS — public home test, 1/1 after allowing the configured `127.0.0.1` test origin; the blocked-origin warning is gone. |
-| GitHub Actions workflow | Pushed to GitHub; execution status NOT VERIFIED. |
+| `npm run test:e2e` | PASS — 2/2: public home and mobile registration, onboarding, lesson reload, server scoring, duplicate-step rejection and separate learner progress. Test users were generated for the run and cleaned up by exact email. |
+| GitHub Actions workflow | PR #1 passed; CI for the new lesson slice is pending its pull request. |
 | CI workflow YAML and token scope | PASS — parsed with the installed YAML parser; `verify` job exists and repository token is read-only. |
