@@ -35,4 +35,4 @@ npm run build
 
 ## Repository workflow
 
-Read [Contributing](CONTRIBUTING.md) and [repository workflow](docs/engineering/repository-workflow.md) for branch, commit, review, CI, and deployment rules. The GitHub owner, repository visibility, and hosting provider still need to be selected.
+Read [Contributing](CONTRIBUTING.md) and [repository workflow](docs/engineering/repository-workflow.md) for branch, commit, review, CI, and deployment rules. Repository visibility has not yet been verified, and the hosting provider remains to be selected.

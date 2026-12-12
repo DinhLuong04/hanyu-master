@@ -2,7 +2,7 @@
 
 ## Repository shape
 
-Keep HanYu Master in its own GitHub repository, separate from the NexaCommerce workspace. Proposed repository name: `hanyu-master`; start private while authentication and product content are being built. The repository owner and final visibility still need to be confirmed in the GitHub connection flow.
+HanYu Master has its own GitHub repository at `DinhLuong04/hanyu-master`, separate from the NexaCommerce workspace. Repository visibility has not been verified; private visibility is recommended while authentication and product content are being built.
 
 ## Branch and commit policy
 

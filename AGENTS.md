@@ -13,7 +13,7 @@ This directory is a separate Chinese learning application. Preserve the NexaComm
 - Do not reset or erase database data as part of setup. Use forward migrations.
 - Run lint, typecheck, tests and build when requested by the task; report only checks that actually ran.
 - Do not commit, push, publish, deploy, or contact external services unless explicitly requested.
-- Follow [CONTRIBUTING.md](CONTRIBUTING.md) and [repository workflow](docs/engineering/repository-workflow.md) for Git branches, commits, review, and delivery. The user has requested incremental commits and pushes for this project; do not publish anywhere until a GitHub connection and target repository are confirmed.
+- Follow [CONTRIBUTING.md](CONTRIBUTING.md) and [repository workflow](docs/engineering/repository-workflow.md) for Git branches, commits, review, and delivery. The user has requested incremental commits and pushes to `DinhLuong04/hanyu-master`; use feature branches after the initial baseline.
 
 Read the relevant local skill from `.agents/skills/` and the product prompt before changing behavior. Update `docs/PROGRESS.md` with verified implementation evidence and remaining work; do not mark the product complete while requirements remain.
 
