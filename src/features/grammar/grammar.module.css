@@ -1,0 +1,15 @@
+.list { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+.card { background: var(--card, #fff); border: 1px solid #e7e2d8; border-radius: 1rem; padding: 1.25rem; }
+.card h2 { font-size: 1.3rem; margin: .35rem 0 .75rem; }
+.card p { line-height: 1.65; margin: .6rem 0; }
+.example { background: #f7f4ed; border-radius: .75rem; padding: .75rem 1rem; margin: 1rem 0; }
+.example p { margin: .25rem 0; }
+.example [lang="zh-Hans"] { font-size: 1.4rem; }
+.quiz { border-top: 1px solid #e7e2d8; margin-top: 1rem; padding-top: 1rem; }
+.quiz fieldset { border: 0; padding: 0; margin: 0; }
+.quiz legend { font-weight: 700; margin-bottom: .5rem; }
+.choice { align-items: center; display: flex; gap: .5rem; min-height: 2.75rem; cursor: pointer; }
+.quiz button { background: #3d5c48; border: 0; border-radius: .5rem; color: white; cursor: pointer; font: inherit; margin-top: .75rem; padding: .65rem 1rem; }
+.quiz button:disabled { cursor: not-allowed; opacity: .6; }
+.quiz :focus-visible { outline: 3px solid #d2943f; outline-offset: 3px; }
+.feedback { background: #eff6ef; border-radius: .5rem; padding: .75rem; }

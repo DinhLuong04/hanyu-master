@@ -15,7 +15,8 @@ export async function GET() {
     const conversations = await tx.aIConversation.findMany({ where: { userId }, select: { title: true, createdAt: true, updatedAt: true, messages: { select: { role: true, content: true, complete: true, createdAt: true }, orderBy: { createdAt: "asc" } } } });
     const aiUsage = await tx.aIRequest.findMany({ where: { userId }, select: { status: true, model: true, inputTokens: true, outputTokens: true, createdAt: true, completedAt: true } });
     const speaking = await tx.speakingAttempt.findMany({ where: { userId }, select: { transcript: true, contentMatch: true, createdAt: true, vocabulary: { select: { simplified: true } } } });
-    return { exportedAt: new Date().toISOString(), user, lessons, vocabulary, mistakes, exams, conversations, aiUsage, speaking };
+    const reading = await tx.readingProgress.findMany({ where: { userId }, select: { passageSlug: true, attempts: true, completedAt: true, updatedAt: true } });
+    return { exportedAt: new Date().toISOString(), user, lessons, vocabulary, mistakes, exams, conversations, aiUsage, speaking, reading };
   }, { isolationLevel: "RepeatableRead" });
   if (!data.user) return NextResponse.json({ message: "Không tìm thấy tài khoản." }, { status: 404 });
   return new Response(JSON.stringify(data, null, 2), { headers: { "Content-Type": "application/json; charset=utf-8", "Content-Disposition": 'attachment; filename="hanyu-master-data.json"', "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
